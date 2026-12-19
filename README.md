@@ -1,6 +1,5 @@
 # Đồ án OOP C++ – Hệ thống Quản lý Nhân sự & Tính lương
 
-Ứng dụng Console viết bằng **C++11** (tương thích Dev-C++ và GCC/Clang) đáp ứng đầy đủ các tiêu chí **YC1 (Đóng gói & Hợp lệ)**, **YC2 (Quan hệ lớp & Tách nghiệp vụ)**, **YC3 (Kế thừa & Đa hình thực chất)** và 3 chức năng mở rộng (Tìm kiếm/Lọc, Thống kê/Sắp xếp, Xuất bảng lương CSV).
 
 ## Đặc điểm kỹ thuật nổi bật
 - **Lớp cha `NhanVien` tinh gọn:** chỉ giữ `maNV`, `hoTen` và 5 hàm thuần ảo (`tinhLuong`, `getLoai`, `moTaChiTiet`, `capNhatChamCong`, `getDonViChamCong`) + `virtual ~NhanVien()`. Không có thuộc tính dư thừa ở `NVPartTime`.
