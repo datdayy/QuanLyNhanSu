@@ -7,8 +7,26 @@
 
 #include <algorithm>
 #include <cctype>
+#include <cmath>
 #include <fstream>
 #include <iomanip>
+
+namespace {
+
+std::string escapeCSV(const std::string& s) {
+    std::string out = "\"";
+    for (std::size_t i = 0; i < s.size(); ++i) {
+        if (s[i] == '"') {
+            out += "\"\"";
+        } else {
+            out += s[i];
+        }
+    }
+    out += "\"";
+    return out;
+}
+
+} // namespace
 
 QuanLyNhanSu::~QuanLyNhanSu() {
     for (std::size_t i = 0; i < dsNV.size(); ++i) {
@@ -50,8 +68,9 @@ bool QuanLyNhanSu::themNhanVien(NhanVien* nv) {
 }
 
 bool QuanLyNhanSu::xoaNhanVien(const std::string& maNV) {
+    std::string maXoa = NhanVien::trim(maNV);
     for (std::vector<NhanVien*>::iterator it = dsNV.begin(); it != dsNV.end(); ++it) {
-        if ((*it)->getMaNV() == maNV) {
+        if ((*it)->getMaNV() == maXoa) {
             delete *it; // Giai phong vung nho truoc khi xoa con tro khoi vector
             dsNV.erase(it);
             return true;
@@ -77,8 +96,9 @@ const std::vector<NhanVien*>& QuanLyNhanSu::getDanhSach() const {
 }
 
 const NhanVien* QuanLyNhanSu::timTheoMa(const std::string& maNV) const {
+    std::string maTim = NhanVien::trim(maNV);
     for (std::size_t i = 0; i < dsNV.size(); ++i) {
-        if (dsNV[i]->getMaNV() == maNV) {
+        if (dsNV[i]->getMaNV() == maTim) {
             return dsNV[i];
         }
     }
@@ -86,8 +106,9 @@ const NhanVien* QuanLyNhanSu::timTheoMa(const std::string& maNV) const {
 }
 
 NhanVien* QuanLyNhanSu::timTheoMaMutable(const std::string& maNV) {
+    std::string maTim = NhanVien::trim(maNV);
     for (std::size_t i = 0; i < dsNV.size(); ++i) {
-        if (dsNV[i]->getMaNV() == maNV) {
+        if (dsNV[i]->getMaNV() == maTim) {
             return dsNV[i];
         }
     }
@@ -96,7 +117,7 @@ NhanVien* QuanLyNhanSu::timTheoMaMutable(const std::string& maNV) {
 
 std::vector<const NhanVien*> QuanLyNhanSu::timTheoTen(const std::string& tuKhoa) const {
     std::vector<const NhanVien*> ketQua;
-    std::string key = toLowerASCII(tuKhoa);
+    std::string key = toLowerASCII(NhanVien::trim(tuKhoa));
     if (key.empty()) {
         return ketQua;
     }
@@ -110,7 +131,7 @@ std::vector<const NhanVien*> QuanLyNhanSu::timTheoTen(const std::string& tuKhoa)
 
 std::vector<const NhanVien*> QuanLyNhanSu::locTheoLoai(const std::string& loai) const {
     std::vector<const NhanVien*> ketQua;
-    std::string target = toLowerASCII(loai);
+    std::string target = toLowerASCII(NhanVien::trim(loai));
     for (std::size_t i = 0; i < dsNV.size(); ++i) {
         if (toLowerASCII(dsNV[i]->getLoai()) == target) {
             ketQua.push_back(dsNV[i]);
@@ -121,7 +142,7 @@ std::vector<const NhanVien*> QuanLyNhanSu::locTheoLoai(const std::string& loai) 
 
 std::vector<const NhanVien*> QuanLyNhanSu::locTheoKhoangLuong(double minLuong, double maxLuong) const {
     std::vector<const NhanVien*> ketQua;
-    if (minLuong > maxLuong) {
+    if (!std::isfinite(minLuong) || !std::isfinite(maxLuong) || minLuong > maxLuong) {
         return ketQua;
     }
     for (std::size_t i = 0; i < dsNV.size(); ++i) {
@@ -172,17 +193,21 @@ void QuanLyNhanSu::sapXepTheoLuong(bool giamDan) {
 }
 
 bool QuanLyNhanSu::xuatBangLuongCSV(const std::string& duongDan) const {
-    std::ofstream file(duongDan.c_str());
+    std::string path = NhanVien::trim(duongDan);
+    if (path.empty()) {
+        return false;
+    }
+    std::ofstream file(path.c_str());
     if (!file.is_open()) {
         return false;
     }
     file << "MaNV,HoTen,LoaiNV,ChiTiet,ThucLinh\n";
     file << std::fixed << std::setprecision(0);
     for (std::size_t i = 0; i < dsNV.size(); ++i) {
-        file << dsNV[i]->getMaNV() << ","
-             << "\"" << dsNV[i]->getHoTen() << "\","
-             << dsNV[i]->getLoai() << ","
-             << "\"" << dsNV[i]->moTaChiTiet() << "\","
+        file << escapeCSV(dsNV[i]->getMaNV()) << ","
+             << escapeCSV(dsNV[i]->getHoTen()) << ","
+             << escapeCSV(dsNV[i]->getLoai()) << ","
+             << escapeCSV(dsNV[i]->moTaChiTiet()) << ","
              << dsNV[i]->tinhLuong() << "\n";
     }
     return file.good();

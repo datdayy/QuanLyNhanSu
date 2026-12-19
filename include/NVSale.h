@@ -13,12 +13,12 @@ private:
 public:
     static const int NGAY_CONG_CHUAN = 22;
 
-    NVSale(const std::string& maNV,
-           const std::string& hoTen,
-           double luongCoBan,
-           int soNgayCong,
-           double doanhSo,
-           double tiLeHoaHong);
+    NVSale(const std::string& ma,
+           const std::string& ten,
+           double lcb,
+           int ngayCong,
+           double ds,
+           double tiLe);
 
     double getLuongCoBan() const;
     int getSoNgayCong() const;

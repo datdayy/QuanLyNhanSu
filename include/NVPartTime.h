@@ -11,10 +11,10 @@ private:
 public:
     static const int GIO_LAM_TOI_DA = 744; // 31 ngay * 24 gio
 
-    NVPartTime(const std::string& maNV,
-               const std::string& hoTen,
-               double soGioLam,
-               double luongTheoGio);
+    NVPartTime(const std::string& ma,
+               const std::string& ten,
+               double gioLam,
+               double donGiaGio);
 
     double getSoGioLam() const;
     double getLuongTheoGio() const;

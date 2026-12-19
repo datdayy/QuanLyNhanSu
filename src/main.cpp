@@ -4,9 +4,10 @@
 #include "NVSale.h"
 #include "QuanLyNhanSu.h"
 
+#include <cmath>
 #include <iomanip>
 #include <iostream>
-#include <limits>
+#include <sstream>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -14,38 +15,46 @@
 namespace {
 
 int docSoNguyen(const std::string& loiNhac) {
-    int val = 0;
+    std::string line;
     while (true) {
         std::cout << loiNhac;
-        if (std::cin >> val) {
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        if (!std::getline(std::cin, line)) {
+            return 0; // Ket thuc luong nhap (EOF) an toan
+        }
+        std::istringstream iss(line);
+        int val = 0;
+        char extra = '\0';
+        if ((iss >> val) && !(iss >> extra)) {
             return val;
         }
-        std::cin.clear();
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-        std::cout << "  [Loi] Vui long nhap mot so nguyen hop le.\n";
+        std::cout << "  [Loi] Vui long nhap mot so nguyen hop le (khong kem so le/ky tu la).\n";
     }
 }
 
 double docSoThuc(const std::string& loiNhac) {
-    double val = 0.0;
+    std::string line;
     while (true) {
         std::cout << loiNhac;
-        if (std::cin >> val) {
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        if (!std::getline(std::cin, line)) {
+            return 0.0; // Ket thuc luong nhap (EOF) an toan
+        }
+        std::istringstream iss(line);
+        double val = 0.0;
+        char extra = '\0';
+        if ((iss >> val) && !(iss >> extra) && std::isfinite(val)) {
             return val;
         }
-        std::cin.clear();
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-        std::cout << "  [Loi] Vui long nhap mot so thuc hop le.\n";
+        std::cout << "  [Loi] Vui long nhap mot so thuc huu han hop le.\n";
     }
 }
 
 std::string docChuoi(const std::string& loiNhac) {
     std::string s;
     std::cout << loiNhac;
-    std::getline(std::cin, s);
-    return s;
+    if (!std::getline(std::cin, s)) {
+        return "";
+    }
+    return NhanVien::trim(s);
 }
 
 void inTieuDeBang() {
@@ -108,11 +117,19 @@ void menuThemNhanVien(QuanLyNhanSu& ql) {
     }
 
     std::string ma = docChuoi("Ma nhan vien: ");
+    if (ma.empty()) {
+        std::cout << "  [Tu choi] Ma nhan vien khong duoc de trong!\n";
+        return;
+    }
     if (ql.tonTaiMa(ma)) {
         std::cout << "  [Tu choi] Ma nhan vien '" << ma << "' da ton tai!\n";
         return;
     }
     std::string ten = docChuoi("Ho va ten: ");
+    if (ten.empty()) {
+        std::cout << "  [Tu choi] Ho va ten khong duoc de trong!\n";
+        return;
+    }
 
     try {
         NhanVien* nv = nullptr;
@@ -254,6 +271,9 @@ int main() {
                   << "---------------------------------------------\n";
 
         chon = docSoNguyen("Chon chuc nang (0-8): ");
+        if (!std::cin) {
+            break;
+        }
 
         switch (chon) {
             case 1:

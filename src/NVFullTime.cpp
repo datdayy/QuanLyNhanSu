@@ -7,27 +7,27 @@
 
 const int NVFullTime::NGAY_CONG_CHUAN;
 
-NVFullTime::NVFullTime(const std::string& maNV,
-                       const std::string& hoTen,
-                       double luongCoBan,
-                       int soNgayCong,
-                       double phuCap,
-                       double thuong)
-    : NhanVien(maNV, hoTen),
-      luongCoBan(luongCoBan),
-      soNgayCong(soNgayCong),
-      phuCap(phuCap),
-      thuong(thuong) {
-    if (luongCoBan <= 0.0) {
+NVFullTime::NVFullTime(const std::string& ma,
+                       const std::string& ten,
+                       double lcb,
+                       int ngayCong,
+                       double pc,
+                       double mucThuong)
+    : NhanVien(ma, ten),
+      luongCoBan(lcb),
+      soNgayCong(ngayCong),
+      phuCap(pc),
+      thuong(mucThuong) {
+    if (!std::isfinite(luongCoBan) || luongCoBan <= 0.0) {
         throw std::invalid_argument("Luong co ban NV Full-time phai > 0.");
     }
     if (soNgayCong < 0 || soNgayCong > 31) {
         throw std::invalid_argument("So ngay cong phai nam trong [0, 31].");
     }
-    if (phuCap < 0.0) {
+    if (!std::isfinite(phuCap) || phuCap < 0.0) {
         throw std::invalid_argument("Phu cap khong duoc am.");
     }
-    if (thuong < 0.0) {
+    if (!std::isfinite(thuong) || thuong < 0.0) {
         throw std::invalid_argument("Thuong khong duoc am.");
     }
 }
@@ -49,7 +49,7 @@ double NVFullTime::getThuong() const {
 }
 
 bool NVFullTime::capNhatLuongCoBan(double luongMoi) {
-    if (luongMoi <= 0.0) {
+    if (!std::isfinite(luongMoi) || luongMoi <= 0.0) {
         return false;
     }
     luongCoBan = luongMoi;
@@ -57,7 +57,7 @@ bool NVFullTime::capNhatLuongCoBan(double luongMoi) {
 }
 
 bool NVFullTime::capNhatPhuCap(double phuCapMoi) {
-    if (phuCapMoi < 0.0) {
+    if (!std::isfinite(phuCapMoi) || phuCapMoi < 0.0) {
         return false;
     }
     phuCap = phuCapMoi;
@@ -65,7 +65,7 @@ bool NVFullTime::capNhatPhuCap(double phuCapMoi) {
 }
 
 bool NVFullTime::capNhatThuong(double thuongMoi) {
-    if (thuongMoi < 0.0) {
+    if (!std::isfinite(thuongMoi) || thuongMoi < 0.0) {
         return false;
     }
     thuong = thuongMoi;
@@ -92,10 +92,14 @@ std::string NVFullTime::moTaChiTiet() const {
 }
 
 bool NVFullTime::capNhatChamCong(double giaTri) {
-    if (std::floor(giaTri) != giaTri || giaTri < 0.0 || giaTri > 31.0) {
+    if (!std::isfinite(giaTri) || giaTri < 0.0 || giaTri > 31.0) {
         return false;
     }
-    soNgayCong = static_cast<int>(giaTri);
+    int ngayNguyen = static_cast<int>(giaTri);
+    if (std::fabs(giaTri - static_cast<double>(ngayNguyen)) > 1e-9) {
+        return false;
+    }
+    soNgayCong = ngayNguyen;
     return true;
 }
 

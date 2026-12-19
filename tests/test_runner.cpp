@@ -8,6 +8,7 @@
 #include <cstdio>
 #include <fstream>
 #include <iostream>
+#include <limits>
 #include <stdexcept>
 #include <string>
 
@@ -189,6 +190,56 @@ int main() {
 
         assertTrue(exported && lineCount == 9, // 1 header + 8 nhan vien mau
                    "TC10", "Xuat file CSV thanh cong va du 9 dong (1 tieu de + 8 NV)");
+    }
+
+    // TC11: Chuan hoa khoang trang (trim) & chan chuoi toan dau cach
+    {
+        bool threwSpaces = false;
+        try {
+            NVPartTime badSpace("   ", "   ", 10.0, 50000);
+            (void)badSpace;
+        } catch (const std::invalid_argument&) {
+            threwSpaces = true;
+        }
+
+        QuanLyNhanSu ql;
+        bool ok1 = ql.themNhanVien(new NVFullTime("FT01", "  Nguyen Van A  ", 10000000, 22, 0, 0));
+        bool dupWithSpaces = ql.themNhanVien(new NVPartTime("  FT01  ", "Trung Ma Space", 10.0, 50000));
+        const NhanVien* foundWithSpaces = ql.timTheoMa("  FT01 ");
+
+        assertTrue(threwSpaces && ok1 && !dupWithSpaces && foundWithSpaces != nullptr &&
+                       foundWithSpaces->getHoTen() == "Nguyen Van A",
+                   "TC11", "Cat khoang trang thua (trim), chan chuoi rong va bat trung ma co dau cach");
+    }
+
+    // TC12: Chan gia tri so thuc phi huu han (NaN / Infinity)
+    {
+        const double nanVal = std::numeric_limits<double>::quiet_NaN();
+        const double infVal = std::numeric_limits<double>::infinity();
+
+        bool threwNaN = false;
+        try {
+            NVPartTime badNaN("PT99", "Loi NaN", nanVal, 50000);
+            (void)badNaN;
+        } catch (const std::invalid_argument&) {
+            threwNaN = true;
+        }
+
+        bool threwInf = false;
+        try {
+            NVFullTime badInf("FT99", "Loi Inf", infVal, 22, 0, 0);
+            (void)badInf;
+        } catch (const std::invalid_argument&) {
+            threwInf = true;
+        }
+
+        QuanLyNhanSu ql;
+        ql.themNhanVien(new NVPartTime("PT01", "Binh", 10.0, 50000));
+        bool rejectChamCongNaN = !ql.chamCong("PT01", nanVal);
+        bool rejectChamCongInf = !ql.chamCong("PT01", infVal);
+
+        assertTrue(threwNaN && threwInf && rejectChamCongNaN && rejectChamCongInf,
+                   "TC12", "Tu choi an toan moi gia tri NaN va Infinity trong constructor & cham cong");
     }
 
     std::cout << "\nKet qua kiem thu: " << testsPassed << " PASS, " << testsFailed << " FAIL\n";

@@ -9,7 +9,9 @@ private:
     std::string hoTen;
 
 public:
-    NhanVien(const std::string& maNV, const std::string& hoTen);
+    static std::string trim(const std::string& s);
+
+    NhanVien(const std::string& ma, const std::string& ten);
     virtual ~NhanVien() = default;
 
     // Getters (const)

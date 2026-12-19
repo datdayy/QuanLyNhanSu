@@ -7,27 +7,27 @@
 
 const int NVQuanLy::NGAY_CONG_CHUAN;
 
-NVQuanLy::NVQuanLy(const std::string& maNV,
-                   const std::string& hoTen,
-                   double luongCoBan,
-                   int soNgayCong,
-                   double heSoChucVu,
-                   double phuCapChucVu)
-    : NhanVien(maNV, hoTen),
-      luongCoBan(luongCoBan),
-      soNgayCong(soNgayCong),
-      heSoChucVu(heSoChucVu),
-      phuCapChucVu(phuCapChucVu) {
-    if (luongCoBan <= 0.0) {
+NVQuanLy::NVQuanLy(const std::string& ma,
+                   const std::string& ten,
+                   double lcb,
+                   int ngayCong,
+                   double heSo,
+                   double pcChucVu)
+    : NhanVien(ma, ten),
+      luongCoBan(lcb),
+      soNgayCong(ngayCong),
+      heSoChucVu(heSo),
+      phuCapChucVu(pcChucVu) {
+    if (!std::isfinite(luongCoBan) || luongCoBan <= 0.0) {
         throw std::invalid_argument("Luong co ban Quan ly phai > 0.");
     }
     if (soNgayCong < 0 || soNgayCong > 31) {
         throw std::invalid_argument("So ngay cong phai nam trong [0, 31].");
     }
-    if (heSoChucVu < 1.0) {
+    if (!std::isfinite(heSoChucVu) || heSoChucVu < 1.0) {
         throw std::invalid_argument("He so chuc vu phai >= 1.0.");
     }
-    if (phuCapChucVu < 0.0) {
+    if (!std::isfinite(phuCapChucVu) || phuCapChucVu < 0.0) {
         throw std::invalid_argument("Phu cap chuc vu khong duoc am.");
     }
 }
@@ -49,7 +49,7 @@ double NVQuanLy::getPhuCapChucVu() const {
 }
 
 bool NVQuanLy::capNhatLuongCoBan(double luongMoi) {
-    if (luongMoi <= 0.0) {
+    if (!std::isfinite(luongMoi) || luongMoi <= 0.0) {
         return false;
     }
     luongCoBan = luongMoi;
@@ -57,7 +57,7 @@ bool NVQuanLy::capNhatLuongCoBan(double luongMoi) {
 }
 
 bool NVQuanLy::capNhatHeSoChucVu(double heSoMoi) {
-    if (heSoMoi < 1.0) {
+    if (!std::isfinite(heSoMoi) || heSoMoi < 1.0) {
         return false;
     }
     heSoChucVu = heSoMoi;
@@ -65,7 +65,7 @@ bool NVQuanLy::capNhatHeSoChucVu(double heSoMoi) {
 }
 
 bool NVQuanLy::capNhatPhuCapChucVu(double phuCapMoi) {
-    if (phuCapMoi < 0.0) {
+    if (!std::isfinite(phuCapMoi) || phuCapMoi < 0.0) {
         return false;
     }
     phuCapChucVu = phuCapMoi;
@@ -92,10 +92,14 @@ std::string NVQuanLy::moTaChiTiet() const {
 }
 
 bool NVQuanLy::capNhatChamCong(double giaTri) {
-    if (std::floor(giaTri) != giaTri || giaTri < 0.0 || giaTri > 31.0) {
+    if (!std::isfinite(giaTri) || giaTri < 0.0 || giaTri > 31.0) {
         return false;
     }
-    soNgayCong = static_cast<int>(giaTri);
+    int ngayNguyen = static_cast<int>(giaTri);
+    if (std::fabs(giaTri - static_cast<double>(ngayNguyen)) > 1e-9) {
+        return false;
+    }
+    soNgayCong = ngayNguyen;
     return true;
 }
 

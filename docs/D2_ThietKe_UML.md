@@ -8,7 +8,8 @@ classDiagram
         <<abstract>>
         -string maNV
         -string hoTen
-        +NhanVien(maNV, hoTen)
+        +trim(s)$ string
+        +NhanVien(ma, ten)
         +virtual ~NhanVien()
         +getMaNV() const string&
         +getHoTen() const string&

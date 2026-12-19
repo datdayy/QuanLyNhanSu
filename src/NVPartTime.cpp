@@ -1,22 +1,24 @@
 #include "NVPartTime.h"
 
+#include <cmath>
 #include <iomanip>
 #include <sstream>
 #include <stdexcept>
 
 const int NVPartTime::GIO_LAM_TOI_DA;
 
-NVPartTime::NVPartTime(const std::string& maNV,
-                       const std::string& hoTen,
-                       double soGioLam,
-                       double luongTheoGio)
-    : NhanVien(maNV, hoTen),
-      soGioLam(soGioLam),
-      luongTheoGio(luongTheoGio) {
-    if (soGioLam < 0.0 || soGioLam > static_cast<double>(GIO_LAM_TOI_DA)) {
+NVPartTime::NVPartTime(const std::string& ma,
+                       const std::string& ten,
+                       double gioLam,
+                       double donGiaGio)
+    : NhanVien(ma, ten),
+      soGioLam(gioLam),
+      luongTheoGio(donGiaGio) {
+    if (!std::isfinite(soGioLam) || soGioLam < 0.0 ||
+        soGioLam > static_cast<double>(GIO_LAM_TOI_DA)) {
         throw std::invalid_argument("So gio lam phai nam trong [0, 744].");
     }
-    if (luongTheoGio <= 0.0) {
+    if (!std::isfinite(luongTheoGio) || luongTheoGio <= 0.0) {
         throw std::invalid_argument("Luong theo gio phai > 0.");
     }
 }
@@ -30,7 +32,7 @@ double NVPartTime::getLuongTheoGio() const {
 }
 
 bool NVPartTime::capNhatLuongTheoGio(double donGiaMoi) {
-    if (donGiaMoi <= 0.0) {
+    if (!std::isfinite(donGiaMoi) || donGiaMoi <= 0.0) {
         return false;
     }
     luongTheoGio = donGiaMoi;
@@ -55,7 +57,8 @@ std::string NVPartTime::moTaChiTiet() const {
 }
 
 bool NVPartTime::capNhatChamCong(double giaTri) {
-    if (giaTri < 0.0 || giaTri > static_cast<double>(GIO_LAM_TOI_DA)) {
+    if (!std::isfinite(giaTri) || giaTri < 0.0 ||
+        giaTri > static_cast<double>(GIO_LAM_TOI_DA)) {
         return false;
     }
     soGioLam = giaTri;

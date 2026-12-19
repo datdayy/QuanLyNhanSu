@@ -13,12 +13,12 @@ private:
 public:
     static const int NGAY_CONG_CHUAN = 22;
 
-    NVFullTime(const std::string& maNV,
-               const std::string& hoTen,
-               double luongCoBan,
-               int soNgayCong,
-               double phuCap,
-               double thuong);
+    NVFullTime(const std::string& ma,
+               const std::string& ten,
+               double lcb,
+               int ngayCong,
+               double pc,
+               double mucThuong);
 
     double getLuongCoBan() const;
     int getSoNgayCong() const;

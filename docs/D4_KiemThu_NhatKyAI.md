@@ -1,6 +1,6 @@
 # D4 – Tài liệu Kiểm thử (Test Cases) & Nhật ký sử dụng AI
 
-## 1. Bảng kịch bản kiểm thử (10 Test Cases tự động – `tests/test_runner.cpp`)
+## 1. Bảng kịch bản kiểm thử (12 Test Cases tự động – `tests/test_runner.cpp`)
 
 | Mã TC | Nhóm kiểm thử | Đầu vào / Thao tác | Kết quả mong đợi | Kết quả thực tế |
 | :---: | :--- | :--- | :--- | :---: |
@@ -13,9 +13,11 @@
 | **TC07** | Tìm kiếm & Lọc | Tìm tên `"nguyen"` (chữ thường), lọc loại `"sale"`, lọc khoảng lương `[10M, 20M]` trên 8 NV mẫu | Tìm tên ra 1 NV, lọc Sale ra 2 NV, lọc khoảng lương ra đúng danh sách | **PASS** |
 | **TC08** | Thống kê & Top lương | Gọi `thongKeTheoLoai()` và `timLuongCaoNhat()` trên 8 NV mẫu | Đủ 4 loại (mỗi loại 2 NV), NV lương cao nhất là `QL01` | **PASS** |
 | **TC09** | Sắp xếp & Xóa (có `delete`) | Sắp xếp lương giảm dần (hàm `static` so sánh), xóa `PT01` (tồn tại, gọi `delete *it`) và `"KHONG_TON_TAI"` | Danh sách giảm dần theo `tinhLuong()`; xóa đúng trả `true`, xóa sai trả `false`, còn 7 NV, 0 memory leak | **PASS** |
-| **TC10** | Xuất file CSV | Gọi `xuatBangLuongCSV("test_bang_luong.csv")` trên 8 NV mẫu | Ghi file thành công, có đúng 9 dòng (1 dòng tiêu đề + 8 dòng NV) | **PASS** |
+| **TC10** | Xuất file CSV | Gọi `xuatBangLuongCSV("test_bang_luong.csv")` trên 8 NV mẫu | Ghi file thành công, có đúng 9 dòng (1 dòng tiêu đề + 8 dòng NV), escape chuỗi chuẩn CSV | **PASS** |
+| **TC11** | Chuẩn hóa khoảng trắng (`trim`) | Tạo NV mã/tên toàn dấu cách `"   "`, thêm trùng mã có dấu cách `"  FT01  "`, tìm mã `"  FT01 "` | Từ chối chuỗi toàn dấu cách, tự cắt khoảng trắng dư, bắt trúng mã trùng và giải phóng bộ nhớ | **PASS** |
+| **TC12** | Chặn số thực phi hữu hạn (`NaN`/`Inf`) | Truyền `quiet_NaN()` và `infinity()` vào constructor và `chamCong()` | Từ chối hoàn toàn mọi giá trị `NaN` và `Infinity` | **PASS** |
 
-- **Kiểm tra an toàn bộ nhớ & chuẩn C++11:** Biên dịch và chạy toàn bộ 10 test cases với cờ `-std=c++11 -Wall -Wextra -Wpedantic -fsanitize=address,undefined` $\rightarrow$ **0 warning, 0 lỗi bộ nhớ, 0 memory leak**.
+- **Kiểm tra an toàn bộ nhớ & chuẩn C++11 nghiêm ngặt:** Biên dịch và chạy toàn bộ 12 test cases với cờ `-std=c++11 -Wall -Wextra -Wpedantic -Wshadow -Wfloat-equal -fsanitize=address,undefined` $\rightarrow$ **0 warning, 0 lỗi bộ nhớ, 0 memory leak**.
 
 ---
 
@@ -23,4 +25,5 @@
 
 | Ngày | Công cụ AI | Phần việc đã dùng AI hỗ trợ | Cách sinh viên kiểm tra / chỉnh sửa & tự chủ kiến thức |
 | :--- | :--- | :--- | :--- |
-| 2026-12-19 | Antigravity (Gemini) | Gợi ý cấu trúc tách file `.h`/`.cpp`, khung thiết kế 4 lớp con kế thừa `NhanVien`, refactor sang chuẩn C++11 (`NhanVien*` + `delete`, chấm công đa hình), viết `Makefile` và bộ 10 test cases kiểm tra biên/đa hình | Đọc lại toàn bộ mã nguồn từng lớp, đối chiếu với Rubric và Sơ đồ lớp D2, tự chạy `make all` và `make sanitize`, kiểm tra kỹ 3 chỗ giải phóng bộ nhớ (`~QuanLyNhanSu()`, `xoaNhanVien()`, `themNhanVien()`), cơ chế `virtual`/`override` và `virtual ~NhanVien()` để sẵn sàng giải thích & chỉnh sửa trực tiếp khi bảo vệ cá nhân. |
+| 2026-12-19 | Antigravity (Gemini) | Gợi ý cấu trúc tách file `.h`/`.cpp`, khung thiết kế 4 lớp con kế thừa `NhanVien`, refactor sang chuẩn C++11 (`NhanVien*` + `delete`, chấm công đa hình), viết `Makefile` và bộ test kiểm tra biên/đa hình | Đọc lại toàn bộ mã nguồn từng lớp, đối chiếu với Rubric và Sơ đồ lớp D2, kiểm tra kỹ 3 chỗ giải phóng bộ nhớ (`~QuanLyNhanSu()`, `xoaNhanVien()`, `themNhanVien()`), cơ chế `virtual`/`override` và `virtual ~NhanVien()`. |
+| 2026-12-20 | Antigravity (Gemini) | Rà soát lỗi biên nhập liệu (cắt khoảng trắng `trim`, chặn `22.5`/`22abc` khi nhập số nguyên, chặn `NaN`/`Inf`) | Bổ sung `TC11`–`TC12`, chạy lại `make sanitize` và test nhập sai trực tiếp trên Console để đảm bảo chương trình không nhận dữ liệu lỗi. |

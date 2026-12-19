@@ -7,27 +7,27 @@
 
 const int NVSale::NGAY_CONG_CHUAN;
 
-NVSale::NVSale(const std::string& maNV,
-               const std::string& hoTen,
-               double luongCoBan,
-               int soNgayCong,
-               double doanhSo,
-               double tiLeHoaHong)
-    : NhanVien(maNV, hoTen),
-      luongCoBan(luongCoBan),
-      soNgayCong(soNgayCong),
-      doanhSo(doanhSo),
-      tiLeHoaHong(tiLeHoaHong) {
-    if (luongCoBan <= 0.0) {
+NVSale::NVSale(const std::string& ma,
+               const std::string& ten,
+               double lcb,
+               int ngayCong,
+               double ds,
+               double tiLe)
+    : NhanVien(ma, ten),
+      luongCoBan(lcb),
+      soNgayCong(ngayCong),
+      doanhSo(ds),
+      tiLeHoaHong(tiLe) {
+    if (!std::isfinite(luongCoBan) || luongCoBan <= 0.0) {
         throw std::invalid_argument("Luong co ban NV Sale phai > 0.");
     }
     if (soNgayCong < 0 || soNgayCong > 31) {
         throw std::invalid_argument("So ngay cong phai nam trong [0, 31].");
     }
-    if (doanhSo < 0.0) {
+    if (!std::isfinite(doanhSo) || doanhSo < 0.0) {
         throw std::invalid_argument("Doanh so khong duoc am.");
     }
-    if (tiLeHoaHong < 0.0 || tiLeHoaHong > 1.0) {
+    if (!std::isfinite(tiLeHoaHong) || tiLeHoaHong < 0.0 || tiLeHoaHong > 1.0) {
         throw std::invalid_argument("Ti le hoa hong phai nam trong [0.0, 1.0].");
     }
 }
@@ -49,7 +49,7 @@ double NVSale::getTiLeHoaHong() const {
 }
 
 bool NVSale::capNhatLuongCoBan(double luongMoi) {
-    if (luongMoi <= 0.0) {
+    if (!std::isfinite(luongMoi) || luongMoi <= 0.0) {
         return false;
     }
     luongCoBan = luongMoi;
@@ -57,7 +57,7 @@ bool NVSale::capNhatLuongCoBan(double luongMoi) {
 }
 
 bool NVSale::capNhatDoanhSo(double doanhSoMoi) {
-    if (doanhSoMoi < 0.0) {
+    if (!std::isfinite(doanhSoMoi) || doanhSoMoi < 0.0) {
         return false;
     }
     doanhSo = doanhSoMoi;
@@ -65,7 +65,7 @@ bool NVSale::capNhatDoanhSo(double doanhSoMoi) {
 }
 
 bool NVSale::capNhatTiLeHoaHong(double tiLeMoi) {
-    if (tiLeMoi < 0.0 || tiLeMoi > 1.0) {
+    if (!std::isfinite(tiLeMoi) || tiLeMoi < 0.0 || tiLeMoi > 1.0) {
         return false;
     }
     tiLeHoaHong = tiLeMoi;
@@ -92,10 +92,14 @@ std::string NVSale::moTaChiTiet() const {
 }
 
 bool NVSale::capNhatChamCong(double giaTri) {
-    if (std::floor(giaTri) != giaTri || giaTri < 0.0 || giaTri > 31.0) {
+    if (!std::isfinite(giaTri) || giaTri < 0.0 || giaTri > 31.0) {
         return false;
     }
-    soNgayCong = static_cast<int>(giaTri);
+    int ngayNguyen = static_cast<int>(giaTri);
+    if (std::fabs(giaTri - static_cast<double>(ngayNguyen)) > 1e-9) {
+        return false;
+    }
+    soNgayCong = ngayNguyen;
     return true;
 }
 
