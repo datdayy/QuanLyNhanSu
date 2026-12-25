@@ -5,26 +5,27 @@
 
 class NVPartTime : public NhanVien {
 private:
-    double soGioLam[SO_THANG];
+    double soGioLam;
     double luongTheoGio;
 
 public:
+    static const int GIO_LAM_TOI_DA = 744; // 31 ngay * 24 gio
+
     NVPartTime(const std::string& ma,
                const std::string& ten,
-               int thang,
                double gioLam,
                double donGiaGio);
 
-    double getSoGioLam(int thang) const;
+    double getSoGioLam() const;
     double getLuongTheoGio() const;
 
     bool capNhatLuongTheoGio(double donGiaMoi);
 
-    double tinhLuong(int thang) const override;
+    double tinhLuong() const override;
     std::string getLoai() const override;
-    std::string moTaChiTiet(int thang) const override;
-    bool capNhatChamCong(int thang, double giaTri) override;
-    std::string getDonViChamCong(int thang) const override;
+    std::string moTaChiTiet() const override;
+    bool capNhatChamCong(double giaTri) override;
+    std::string getDonViChamCong() const override;
 };
 
 #endif // NVPARTTIME_H

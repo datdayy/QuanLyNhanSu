@@ -48,19 +48,6 @@ double docSoThuc(const std::string& loiNhac) {
     }
 }
 
-int docThang(const std::string& loiNhac) {
-    while (true) {
-        int thang = docSoNguyen(loiNhac);
-        if (!std::cin) {
-            return 0;
-        }
-        if (NhanVien::laThangHopLe(thang)) {
-            return thang;
-        }
-        std::cout << "  [Loi] Thang khong hop le. Vui long nhap tu 1 den 12.\n";
-    }
-}
-
 std::string docChuoi(const std::string& loiNhac) {
     std::string s;
     std::cout << loiNhac;
@@ -75,48 +62,48 @@ void inTieuDeBang() {
               << std::setw(8) << "Ma NV"
               << std::setw(20) << "Ho va ten"
               << std::setw(12) << "Loai NV"
-              << std::setw(56) << "Chi tiet tinh luong"
+              << std::setw(60) << "Chi tiet tinh luong"
               << std::right << std::setw(15) << "Thuc linh (VND)" << '\n';
-    std::cout << std::string(111, '-') << '\n';
+    std::cout << std::string(115, '-') << '\n';
 }
 
-void inMotNhanVien(const NhanVien& nv, int thang) {
+void inMotNhanVien(const NhanVien& nv) {
     std::cout << std::left
               << std::setw(8) << nv.getMaNV()
               << std::setw(20) << nv.getHoTen()
               << std::setw(12) << nv.getLoai()
-              << std::setw(56) << nv.moTaChiTiet(thang)
+              << std::setw(60) << nv.moTaChiTiet()
               << std::right << std::fixed << std::setprecision(0)
-              << std::setw(15) << nv.tinhLuong(thang) << '\n';
+              << std::setw(15) << nv.tinhLuong() << '\n';
 }
 
-void inBangLuongThang(const QuanLyNhanSu& ql, int thang) {
+void inBangLuong(const QuanLyNhanSu& ql) {
     const std::vector<NhanVien*>& ds = ql.getDanhSach();
     if (ds.empty()) {
         std::cout << "Danh sach nhan vien dang trong.\n";
         return;
     }
-    std::cout << "\n>>> BANG LUONG THANG " << thang << " <<<\n";
+    std::cout << "\n>>> BANG LUONG NHAN VIEN <<<\n";
     inTieuDeBang();
     for (const NhanVien* nv : ds) {
-        inMotNhanVien(*nv, thang);
+        inMotNhanVien(*nv);
     }
-    std::cout << std::string(111, '-') << '\n';
+    std::cout << std::string(115, '-') << '\n';
     std::cout << "Tong so nhan vien: " << ds.size()
-              << " | Tong quy luong thang " << thang << ": "
+              << " | Tong quy luong: "
               << std::fixed << std::setprecision(0)
-              << ql.tinhTongQuyLuong(thang) << " VND\n";
+              << ql.tinhTongQuyLuong() << " VND\n";
 }
 
-void inKetQuaLoc(const std::vector<const NhanVien*>& ds, int thang) {
+void inKetQuaLoc(const std::vector<const NhanVien*>& ds) {
     if (ds.empty()) {
         std::cout << "Khong tim thay nhan vien phu hop.\n";
         return;
     }
-    std::cout << "\n>>> KET QUA LOC (THANG " << thang << ") <<<\n";
+    std::cout << "\n>>> KET QUA LOC <<<\n";
     inTieuDeBang();
     for (const NhanVien* nv : ds) {
-        inMotNhanVien(*nv, thang);
+        inMotNhanVien(*nv);
     }
 }
 
@@ -149,42 +136,31 @@ void menuThemNhanVien(QuanLyNhanSu& ql) {
         std::cout << "  [Tu choi] Ho va ten khong duoc de trong!\n";
         return;
     }
-    int thang = docThang("Thang cham cong ban dau (1-12): ");
-    if (!std::cin || thang == 0) {
-        return;
-    }
 
     try {
         NhanVien* nv = nullptr;
-        int maxNgay = NhanVien::soNgayToiDaCuaThang(thang);
-        int maxGio = maxNgay * 24;
-        std::ostringstream ossNgay;
-        ossNgay << "So ngay cong thang " << thang << " (0-" << maxNgay << "): ";
-        std::ostringstream ossGio;
-        ossGio << "So gio lam thang " << thang << " (0-" << maxGio << "): ";
-
         if (loai == 1) {
             double lcb = docSoThuc("Luong co ban (VND): ");
-            int ngay = docSoNguyen(ossNgay.str());
+            int ngay = docSoNguyen("So ngay cong (0-31): ");
             double pc = docSoThuc("Phu cap (VND): ");
             double thuong = docSoThuc("Thuong (VND): ");
-            nv = new NVFullTime(ma, ten, lcb, thang, ngay, pc, thuong);
+            nv = new NVFullTime(ma, ten, lcb, ngay, pc, thuong);
         } else if (loai == 2) {
-            double gio = docSoThuc(ossGio.str());
+            double gio = docSoThuc("So gio lam (0-744): ");
             double donGia = docSoThuc("Luong theo gio (VND): ");
-            nv = new NVPartTime(ma, ten, thang, gio, donGia);
+            nv = new NVPartTime(ma, ten, gio, donGia);
         } else if (loai == 3) {
             double lcb = docSoThuc("Luong co ban (VND): ");
-            int ngay = docSoNguyen(ossNgay.str());
+            int ngay = docSoNguyen("So ngay cong (0-31): ");
             double heSo = docSoThuc("He so chuc vu (>= 1.0): ");
             double pcCV = docSoThuc("Phu cap chuc vu (VND): ");
-            nv = new NVQuanLy(ma, ten, lcb, thang, ngay, heSo, pcCV);
+            nv = new NVQuanLy(ma, ten, lcb, ngay, heSo, pcCV);
         } else {
             double lcb = docSoThuc("Luong co ban (VND): ");
-            int ngay = docSoNguyen(ossNgay.str());
-            double doanhSo = docSoThuc("Doanh so thang (VND): ");
+            int ngay = docSoNguyen("So ngay cong (0-31): ");
+            double doanhSo = docSoThuc("Doanh so (VND): ");
             double tiLe = docSoThuc("Ti le hoa hong (0.0 - 1.0, VD 0.05 = 5%): ");
-            nv = new NVSale(ma, ten, lcb, thang, ngay, doanhSo, tiLe);
+            nv = new NVSale(ma, ten, lcb, ngay, doanhSo, tiLe);
         }
 
         if (ql.themNhanVien(nv)) {
@@ -198,7 +174,7 @@ void menuThemNhanVien(QuanLyNhanSu& ql) {
 }
 
 void menuChamCong(QuanLyNhanSu& ql) {
-    std::cout << "\n--- CHAM CONG NHAN VIEN THEO THANG ---\n";
+    std::cout << "\n--- CHAM CONG NHAN VIEN ---\n";
     std::string ma = docChuoi("Nhap ma nhan vien: ");
     const NhanVien* nv = ql.timTheoMa(ma);
     if (nv == nullptr) {
@@ -206,46 +182,33 @@ void menuChamCong(QuanLyNhanSu& ql) {
         return;
     }
 
-    int thang = docThang("Nhap thang cham cong (1-12): ");
-    if (!std::cin || thang == 0) {
-        return;
-    }
-
     std::string prompt = "Nhan vien " + nv->getHoTen() + " (" + nv->getLoai()
-                       + ") - Nhap " + nv->getDonViChamCong(thang) + ": ";
+                       + ") - Nhap " + nv->getDonViChamCong() + ": ";
     double giaTri = docSoThuc(prompt);
     if (!std::cin) {
         return;
     }
-    if (ql.chamCong(ma, thang, giaTri)) {
-        std::cout << "  [OK] Da cap nhat cham cong thang " << thang << " thanh cong.\n";
+    if (ql.chamCong(ma, giaTri)) {
+        std::cout << "  [OK] Da cap nhat cham cong thanh cong.\n";
     } else {
         std::cout << "  [Tu choi] Gia tri cham cong khong hop le ("
-                  << nv->getDonViChamCong(thang) << ")!\n";
+                  << nv->getDonViChamCong() << ")!\n";
     }
 }
 
 void menuLocDanhSach(const QuanLyNhanSu& ql) {
     std::cout << "\n--- LOC DANH SACH NHAN VIEN ---\n"
               << "1. Loc theo loai nhan vien (Full-time / Part-time / Quan ly / Sale)\n"
-              << "2. Loc theo khoang luong trong thang\n";
+              << "2. Loc theo khoang luong\n";
     int chon = docSoNguyen("Chon (1-2): ");
     if (!std::cin) {
         return;
     }
 
     if (chon == 1) {
-        int thang = docThang("Chon thang xem bang luong (1-12): ");
-        if (!std::cin || thang == 0) {
-            return;
-        }
         std::string loai = docChuoi("Nhap loai (Full-time / Part-time / Quan ly / Sale): ");
-        inKetQuaLoc(ql.locTheoLoai(loai), thang);
+        inKetQuaLoc(ql.locTheoLoai(loai));
     } else if (chon == 2) {
-        int thang = docThang("Chon thang loc luong (1-12): ");
-        if (!std::cin || thang == 0) {
-            return;
-        }
         double minL = docSoThuc("Luong toi thieu (VND): ");
         double maxL = docSoThuc("Luong toi da (VND): ");
         if (!std::cin) {
@@ -255,26 +218,21 @@ void menuLocDanhSach(const QuanLyNhanSu& ql) {
             std::cout << "  [Loi] Luong toi thieu khong duoc lon hon luong toi da.\n";
             return;
         }
-        inKetQuaLoc(ql.locTheoKhoangLuong(thang, minL, maxL), thang);
+        inKetQuaLoc(ql.locTheoKhoangLuong(minL, maxL));
     } else {
         std::cout << "  [Loi] Lua chon khong hop le.\n";
     }
 }
 
 void menuThongKe(const QuanLyNhanSu& ql) {
-    std::cout << "\n--- THONG KE & BAO CAO QUY LUONG THEO THANG ---\n";
-    int thang = docThang("Chon thang thong ke (1-12): ");
-    if (!std::cin || thang == 0) {
-        return;
-    }
-
-    std::map<std::string, ThongKeLoai> tk = ql.thongKeTheoLoai(thang);
+    std::cout << "\n--- THONG KE & BAO CAO QUY LUONG ---\n";
+    std::map<std::string, ThongKeLoai> tk = ql.thongKeTheoLoai();
     if (tk.empty()) {
         std::cout << "Chua co du lieu nhan vien.\n";
         return;
     }
 
-    std::cout << "\n>>> BAO CAO QUY LUONG THANG " << thang << " <<<\n";
+    std::cout << "\n>>> BAO CAO QUY LUONG <<<\n";
     std::cout << std::left << std::setw(15) << "Loai NV"
               << std::right << std::setw(10) << "So luong"
               << std::setw(22) << "Tong quy luong (VND)" << '\n';
@@ -286,38 +244,29 @@ void menuThongKe(const QuanLyNhanSu& ql) {
                   << std::setw(22) << it->second.tongLuong << '\n';
     }
     std::cout << std::string(47, '-') << '\n';
-    std::cout << "TONG QUY LUONG TOAN CONG TY (THANG " << thang << "): "
+    std::cout << "TONG QUY LUONG TOAN CONG TY: "
               << std::fixed << std::setprecision(0)
-              << ql.tinhTongQuyLuong(thang) << " VND\n";
+              << ql.tinhTongQuyLuong() << " VND\n";
 
-    const NhanVien* topNV = ql.timLuongCaoNhat(thang);
+    const NhanVien* topNV = ql.timLuongCaoNhat();
     if (topNV != nullptr) {
-        std::cout << "Nhan vien luong cao nhat thang " << thang << ": "
+        std::cout << "Nhan vien luong cao nhat: "
                   << topNV->getHoTen() << " (" << topNV->getMaNV()
                   << " - " << topNV->getLoai() << ") - "
                   << std::fixed << std::setprecision(0)
-                  << topNV->tinhLuong(thang) << " VND\n";
-    } else {
-        std::cout << "Chua co du lieu cham cong / phat sinh luong trong thang " << thang << ".\n";
+                  << topNV->tinhLuong() << " VND\n";
     }
 }
 
 void menuXuatCSV(const QuanLyNhanSu& ql) {
-    std::cout << "\n--- XUAT BANG LUONG HANG THANG RA FILE CSV ---\n";
-    int thang = docThang("Chon thang muon xuat (1-12): ");
-    if (!std::cin || thang == 0) {
-        return;
-    }
-
-    std::ostringstream defaultName;
-    defaultName << "bang_luong_thang_" << thang << ".csv";
-    std::string path = docChuoi("Nhap ten file CSV (Enter de dung '" + defaultName.str() + "'): ");
+    std::cout << "\n--- XUAT BANG LUONG RA FILE CSV ---\n";
+    const std::string defaultName = "bang_luong.csv";
+    std::string path = docChuoi("Nhap ten file CSV (Enter de dung '" + defaultName + "'): ");
     if (path.empty()) {
-        path = defaultName.str();
+        path = defaultName;
     }
-    if (ql.xuatBangLuongCSV(thang, path)) {
-        std::cout << "  [OK] Da xuat bang luong thang " << thang
-                  << " ra file '" << path << "'.\n";
+    if (ql.xuatBangLuongCSV(path)) {
+        std::cout << "  [OK] Da xuat bang luong ra file '" << path << "'.\n";
     } else {
         std::cout << "  [Loi] Khong the ghi file '" << path << "'.\n";
     }
@@ -332,15 +281,15 @@ int main() {
     int chon = -1;
     do {
         std::cout << "\n=================================================\n"
-                  << "   HE THONG QUAN LY NHAN SU & TINH LUONG THANG\n"
+                  << "      HE THONG QUAN LY NHAN SU & TINH LUONG\n"
                   << "=================================================\n"
-                  << "1. Hien thi bang luong hang thang (chon thang 1-12)\n"
+                  << "1. Hien thi bang luong nhan vien\n"
                   << "2. Them nhan vien moi\n"
-                  << "3. Cham cong nhan vien theo thang (1-12)\n"
+                  << "3. Cham cong nhan vien\n"
                   << "4. Xoa nhan vien theo ma\n"
                   << "5. Loc danh sach (theo loai NV / khoang luong)\n"
-                  << "6. Thong ke & bao cao quy luong theo thang (1-12)\n"
-                  << "7. Xuat bang luong theo thang ra file CSV\n"
+                  << "6. Thong ke & bao cao quy luong\n"
+                  << "7. Xuat bang luong ra file CSV\n"
                   << "0. Thoat chuong trinh\n"
                   << "-------------------------------------------------\n";
 
@@ -350,13 +299,9 @@ int main() {
         }
 
         switch (chon) {
-            case 1: {
-                int thang = docThang("Chon thang xem bang luong (1-12): ");
-                if (std::cin && thang != 0) {
-                    inBangLuongThang(ql, thang);
-                }
+            case 1:
+                inBangLuong(ql);
                 break;
-            }
             case 2:
                 menuThemNhanVien(ql);
                 break;

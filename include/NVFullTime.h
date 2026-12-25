@@ -6,7 +6,7 @@
 class NVFullTime : public NhanVien {
 private:
     double luongCoBan;
-    int soNgayCong[SO_THANG];
+    int soNgayCong;
     double phuCap;
     double thuong;
 
@@ -16,13 +16,12 @@ public:
     NVFullTime(const std::string& ma,
                const std::string& ten,
                double lcb,
-               int thang,
                int ngayCong,
                double pc,
                double mucThuong);
 
     double getLuongCoBan() const;
-    int getSoNgayCong(int thang) const;
+    int getSoNgayCong() const;
     double getPhuCap() const;
     double getThuong() const;
 
@@ -30,11 +29,11 @@ public:
     bool capNhatPhuCap(double phuCapMoi);
     bool capNhatThuong(double thuongMoi);
 
-    double tinhLuong(int thang) const override;
+    double tinhLuong() const override;
     std::string getLoai() const override;
-    std::string moTaChiTiet(int thang) const override;
-    bool capNhatChamCong(int thang, double giaTri) override;
-    std::string getDonViChamCong(int thang) const override;
+    std::string moTaChiTiet() const override;
+    bool capNhatChamCong(double giaTri) override;
+    std::string getDonViChamCong() const override;
 };
 
 #endif // NVFULLTIME_H

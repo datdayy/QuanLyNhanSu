@@ -8,97 +8,95 @@ classDiagram
         <<abstract>>
         -string maNV
         -string hoTen
-        +SO_THANG$ : int = 12
         +trim(s)$ string
-        +laThangHopLe(thang)$ bool
-        +soNgayToiDaCuaThang(thang)$ int
         +NhanVien(ma, ten)
         +virtual ~NhanVien()
         +getMaNV() const string&
         +getHoTen() const string&
         +capNhatHoTen(tenMoi) bool
-        +tinhLuong(thang)* double
+        +tinhLuong()* double
         +getLoai()* string
-        +moTaChiTiet(thang)* string
-        +capNhatChamCong(thang, giaTri)* bool
-        +getDonViChamCong(thang)* string
+        +moTaChiTiet()* string
+        +capNhatChamCong(giaTri)* bool
+        +getDonViChamCong()* string
     }
 
     class NVFullTime {
         -double luongCoBan
-        -int soNgayCong[12]
+        -int soNgayCong
         -double phuCap
         -double thuong
         +NGAY_CONG_CHUAN$ : int = 22
-        +NVFullTime(ma, ten, lcb, thang, ngayCong, pc, mucThuong)
+        +NVFullTime(ma, ten, lcb, ngayCong, pc, mucThuong)
         +getLuongCoBan() double
-        +getSoNgayCong(thang) int
+        +getSoNgayCong() int
         +getPhuCap() double
         +getThuong() double
         +capNhatLuongCoBan(luongMoi) bool
         +capNhatPhuCap(phuCapMoi) bool
         +capNhatThuong(thuongMoi) bool
-        +tinhLuong(thang) double
+        +tinhLuong() double
         +getLoai() string
-        +moTaChiTiet(thang) string
-        +capNhatChamCong(thang, giaTri) bool
-        +getDonViChamCong(thang) string
+        +moTaChiTiet() string
+        +capNhatChamCong(giaTri) bool
+        +getDonViChamCong() string
     }
 
     class NVPartTime {
-        -double soGioLam[12]
+        -double soGioLam
         -double luongTheoGio
-        +NVPartTime(ma, ten, thang, gioLam, donGiaGio)
-        +getSoGioLam(thang) double
+        +GIO_LAM_TOI_DA$ : int = 744
+        +NVPartTime(ma, ten, gioLam, donGiaGio)
+        +getSoGioLam() double
         +getLuongTheoGio() double
         +capNhatLuongTheoGio(donGiaMoi) bool
-        +tinhLuong(thang) double
+        +tinhLuong() double
         +getLoai() string
-        +moTaChiTiet(thang) string
-        +capNhatChamCong(thang, giaTri) bool
-        +getDonViChamCong(thang) string
+        +moTaChiTiet() string
+        +capNhatChamCong(giaTri) bool
+        +getDonViChamCong() string
     }
 
     class NVQuanLy {
         -double luongCoBan
-        -int soNgayCong[12]
+        -int soNgayCong
         -double heSoChucVu
         -double phuCapChucVu
         +NGAY_CONG_CHUAN$ : int = 22
-        +NVQuanLy(ma, ten, lcb, thang, ngayCong, heSo, pcChucVu)
+        +NVQuanLy(ma, ten, lcb, ngayCong, heSo, pcChucVu)
         +getLuongCoBan() double
-        +getSoNgayCong(thang) int
+        +getSoNgayCong() int
         +getHeSoChucVu() double
         +getPhuCapChucVu() double
         +capNhatLuongCoBan(luongMoi) bool
         +capNhatHeSoChucVu(heSoMoi) bool
         +capNhatPhuCapChucVu(phuCapMoi) bool
-        +tinhLuong(thang) double
+        +tinhLuong() double
         +getLoai() string
-        +moTaChiTiet(thang) string
-        +capNhatChamCong(thang, giaTri) bool
-        +getDonViChamCong(thang) string
+        +moTaChiTiet() string
+        +capNhatChamCong(giaTri) bool
+        +getDonViChamCong() string
     }
 
     class NVSale {
         -double luongCoBan
-        -int soNgayCong[12]
+        -int soNgayCong
         -double doanhSo
         -double tiLeHoaHong
         +NGAY_CONG_CHUAN$ : int = 22
-        +NVSale(ma, ten, lcb, thang, ngayCong, ds, tiLe)
+        +NVSale(ma, ten, lcb, ngayCong, ds, tiLe)
         +getLuongCoBan() double
-        +getSoNgayCong(thang) int
+        +getSoNgayCong() int
         +getDoanhSo() double
         +getTiLeHoaHong() double
         +capNhatLuongCoBan(luongMoi) bool
         +capNhatDoanhSo(doanhSoMoi) bool
         +capNhatTiLeHoaHong(tiLeMoi) bool
-        +tinhLuong(thang) double
+        +tinhLuong() double
         +getLoai() string
-        +moTaChiTiet(thang) string
-        +capNhatChamCong(thang, giaTri) bool
-        +getDonViChamCong(thang) string
+        +moTaChiTiet() string
+        +capNhatChamCong(giaTri) bool
+        +getDonViChamCong() string
     }
 
     class ThongKeLoai {
@@ -115,17 +113,17 @@ classDiagram
         +tonTaiMa(maNV) bool
         +themNhanVien(nv) bool
         +xoaNhanVien(maNV) bool
-        +chamCong(maNV, thang, giaTri) bool
+        +chamCong(maNV, giaTri) bool
         +soLuongNhanVien() size_t
         +getDanhSach() const vector&
         +timTheoMa(maNV) const NhanVien*
         +timTheoMaMutable(maNV) NhanVien*
         +locTheoLoai(loai) vector~const NhanVien*~
-        +locTheoKhoangLuong(thang, minLuong, maxLuong) vector~const NhanVien*~
-        +tinhTongQuyLuong(thang) double
-        +timLuongCaoNhat(thang) const NhanVien*
-        +thongKeTheoLoai(thang) map~string, ThongKeLoai~
-        +xuatBangLuongCSV(thang, duongDan) bool
+        +locTheoKhoangLuong(minLuong, maxLuong) vector~const NhanVien*~
+        +tinhTongQuyLuong() double
+        +timLuongCaoNhat() const NhanVien*
+        +thongKeTheoLoai() map~string, ThongKeLoai~
+        +xuatBangLuongCSV(duongDan) bool
         +khoiTaoDuLieuMau() void
     }
 
@@ -141,19 +139,19 @@ classDiagram
 
 ## 2. Trách nhiệm từng lớp
 
-1. **`NhanVien` (Lớp cơ sở trừu tượng):** Giữ 2 thuộc tính dùng chung (`maNV`, `hoTen`), hằng `SO_THANG = 12`, các hàm tiện ích tĩnh (`trim`, `laThangHopLe`, `soNgayToiDaCuaThang`), `virtual ~NhanVien()` và 5 hàm thuần ảo theo tháng (`tinhLuong(thang)`, `getLoai()`, `moTaChiTiet(thang)`, `capNhatChamCong(thang, giaTri)`, `getDonViChamCong(thang)`).
-2. **`NVFullTime`:** Lưu mảng `soNgayCong[12]`. Nếu `soNgayCong[thang - 1] == 0` thì lương tháng đó là `0`; ngược lại:
-   $$\text{Lương}(t) = \text{luongCoBan} \times \frac{\text{soNgayCong}[t-1]}{22} + \text{phuCap} + \text{thuong}$$
-   Chấm công chấp nhận số nguyên trong `[0, soNgayToiDaCuaThang(thang)]`.
-3. **`NVPartTime`:** Lưu mảng `soGioLam[12]` (không mang thuộc tính dư thừa từ lớp cha):
-   $$\text{Lương}(t) = \text{soGioLam}[t-1] \times \text{luongTheoGio}$$
-   Chấm công chấp nhận số thực trong `[0, soNgayToiDaCuaThang(thang) * 24]`.
-4. **`NVQuanLy`:** Lưu mảng `soNgayCong[12]`. Nếu `soNgayCong[thang - 1] == 0` thì lương là `0`; ngược lại:
-   $$\text{Lương}(t) = \text{luongCoBan} \times \text{heSoChucVu} \times \frac{\text{soNgayCong}[t-1]}{22} + \text{phuCapChucVu}$$
-5. **`NVSale`:** Lưu mảng `soNgayCong[12]`. Nếu `soNgayCong[thang - 1] == 0` thì lương là `0`; ngược lại:
-   $$\text{Lương}(t) = \text{luongCoBan} \times \frac{\text{soNgayCong}[t-1]}{22} + \text{doanhSo} \times \text{tiLeHoaHong}$$
-6. **`QuanLyNhanSu`:** Quản lý `std::vector<NhanVien*>`, đảm bảo không trùng mã, gọi đa hình theo tháng cho 3 chức năng mở rộng đã chốt: lọc theo loại & khoảng lương tháng, thống kê quỹ lương 4 loại + tổng + cao nhất theo tháng, xuất bảng lương tháng ra file CSV. Không chứa `cin`/`cout`, không dùng `dynamic_cast`.
-7. **`main.cpp`:** Giao diện Console 7 lựa chọn (xem bảng lương tháng `1–12`, thêm NV, chấm công theo tháng, xóa NV, lọc theo loại/khoảng lương, thống kê theo tháng, xuất CSV theo tháng).
+1. **`NhanVien` (Lớp cơ sở trừu tượng):** Giữ 2 thuộc tính dùng chung (`maNV`, `hoTen`), hàm tiện ích tĩnh `trim`, `virtual ~NhanVien()` và 5 hàm thuần ảo (`tinhLuong()`, `getLoai()`, `moTaChiTiet()`, `capNhatChamCong(giaTri)`, `getDonViChamCong()`).
+2. **`NVFullTime`:** Lưu `luongCoBan`, `soNgayCong` (`[0, 31]`), `phuCap`, `thuong`:
+   $$\text{Lương} = \text{luongCoBan} \times \frac{\text{soNgayCong}}{22} + \text{phuCap} + \text{thuong}$$
+   Chấm công chấp nhận số nguyên trong `[0, 31]`.
+3. **`NVPartTime`:** Lưu `soGioLam` (`[0, 744]`), `luongTheoGio` (không mang thuộc tính dư thừa từ lớp cha):
+   $$\text{Lương} = \text{soGioLam} \times \text{luongTheoGio}$$
+   Chấm công chấp nhận số thực trong `[0, 744]`.
+4. **`NVQuanLy`:** Lưu `luongCoBan`, `soNgayCong` (`[0, 31]`), `heSoChucVu` (`>= 1.0`), `phuCapChucVu`:
+   $$\text{Lương} = \text{luongCoBan} \times \text{heSoChucVu} \times \frac{\text{soNgayCong}}{22} + \text{phuCapChucVu}$$
+5. **`NVSale`:** Lưu `luongCoBan`, `soNgayCong` (`[0, 31]`), `doanhSo`, `tiLeHoaHong` (`[0.0, 1.0]`):
+   $$\text{Lương} = \text{luongCoBan} \times \frac{\text{soNgayCong}}{22} + \text{doanhSo} \times \text{tiLeHoaHong}$$
+6. **`QuanLyNhanSu`:** Quản lý `std::vector<NhanVien*>`, đảm bảo không trùng mã, gọi đa hình cho 3 chức năng mở rộng đã chốt: lọc theo loại & khoảng lương, thống kê quỹ lương 4 loại + tổng + cao nhất, xuất bảng lương ra file CSV. Không chứa `cin`/`cout`, không dùng `dynamic_cast`.
+7. **`main.cpp`:** Giao diện Console 7 lựa chọn (hiển thị bảng lương, thêm NV, chấm công, xóa NV, lọc theo loại/khoảng lương, thống kê, xuất CSV).
 
 ---
 
@@ -164,4 +162,4 @@ classDiagram
   3. `themNhanVien(nv)`: nếu mã nhân viên bị trùng, gọi `delete nv;` **trước** khi trả về `false`.
 - **Chống Shallow Copy / Double Free:** Khai báo `= delete` cho copy constructor và `operator=` của `QuanLyNhanSu`.
 - **Virtual Destructor:** `virtual ~NhanVien() = default;` đảm bảo giải phóng đúng lớp con trước lớp cha.
-- **Đa hình thực chất:** Mọi phép tính lương, chấm công, thống kê, lọc khoảng lương, in bảng và xuất CSV theo tháng đều gọi qua `NhanVien*` (`vtable`/`vptr`), **không dùng `if/switch` theo loại và không dùng `dynamic_cast`**.
+- **Đa hình thực chất:** Mọi phép tính lương, chấm công, thống kê, lọc khoảng lương, in bảng và xuất CSV đều gọi qua `NhanVien*` (`vtable`/`vptr`), **không dùng `if/switch` theo loại và không dùng `dynamic_cast`**.

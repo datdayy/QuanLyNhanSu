@@ -6,7 +6,7 @@
 class NVSale : public NhanVien {
 private:
     double luongCoBan;
-    int soNgayCong[SO_THANG];
+    int soNgayCong;
     double doanhSo;
     double tiLeHoaHong; // [0.0, 1.0] (vi du: 0.05 = 5%)
 
@@ -16,13 +16,12 @@ public:
     NVSale(const std::string& ma,
            const std::string& ten,
            double lcb,
-           int thang,
            int ngayCong,
            double ds,
            double tiLe);
 
     double getLuongCoBan() const;
-    int getSoNgayCong(int thang) const;
+    int getSoNgayCong() const;
     double getDoanhSo() const;
     double getTiLeHoaHong() const;
 
@@ -30,11 +29,11 @@ public:
     bool capNhatDoanhSo(double doanhSoMoi);
     bool capNhatTiLeHoaHong(double tiLeMoi);
 
-    double tinhLuong(int thang) const override;
+    double tinhLuong() const override;
     std::string getLoai() const override;
-    std::string moTaChiTiet(int thang) const override;
-    bool capNhatChamCong(int thang, double giaTri) override;
-    std::string getDonViChamCong(int thang) const override;
+    std::string moTaChiTiet() const override;
+    bool capNhatChamCong(double giaTri) override;
+    std::string getDonViChamCong() const override;
 };
 
 #endif // NVSALE_H
