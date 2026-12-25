@@ -20,8 +20,6 @@ private:
     std::vector<NhanVien*> dsNV;
 
     static std::string toLowerASCII(const std::string& s);
-    static bool soSanhLuongGiam(const NhanVien* a, const NhanVien* b);
-    static bool soSanhLuongTang(const NhanVien* a, const NhanVien* b);
 
 public:
     QuanLyNhanSu() = default;
@@ -35,28 +33,26 @@ public:
     bool tonTaiMa(const std::string& maNV) const;
     bool themNhanVien(NhanVien* nv); // Nhan quyen so huu con tro; tu delete neu trung ma
     bool xoaNhanVien(const std::string& maNV);
-    bool chamCong(const std::string& maNV, double giaTri);
+    bool chamCong(const std::string& maNV, int thang, double giaTri);
 
     std::size_t soLuongNhanVien() const;
     const std::vector<NhanVien*>& getDanhSach() const;
-
-    // Chuc nang mo rong 1: Tim kiem & Loc
     const NhanVien* timTheoMa(const std::string& maNV) const;
     NhanVien* timTheoMaMutable(const std::string& maNV);
-    std::vector<const NhanVien*> timTheoTen(const std::string& tuKhoa) const;
+
+    // Chuc nang mo rong 1: Loc theo loai nhan vien va khoang luong theo thang
     std::vector<const NhanVien*> locTheoLoai(const std::string& loai) const;
-    std::vector<const NhanVien*> locTheoKhoangLuong(double minLuong, double maxLuong) const;
+    std::vector<const NhanVien*> locTheoKhoangLuong(int thang, double minLuong, double maxLuong) const;
 
-    // Chuc nang mo rong 2: Thong ke & Sap xep (goi da hinh tinhLuong / getLoai)
-    double tinhTongQuyLuong() const;
-    const NhanVien* timLuongCaoNhat() const;
-    std::map<std::string, ThongKeLoai> thongKeTheoLoai() const;
-    void sapXepTheoLuong(bool giamDan = true);
+    // Chuc nang mo rong 2: Thong ke & bao cao quy luong theo thang (goi da hinh)
+    double tinhTongQuyLuong(int thang) const;
+    const NhanVien* timLuongCaoNhat(int thang) const;
+    std::map<std::string, ThongKeLoai> thongKeTheoLoai(int thang) const;
 
-    // Chuc nang mo rong 3: Xuat bang luong ra file CSV
-    bool xuatBangLuongCSV(const std::string& duongDan) const;
+    // Chuc nang mo rong 3: Xuat bang luong hang thang ra file CSV
+    bool xuatBangLuongCSV(int thang, const std::string& duongDan) const;
 
-    // Khoi tao 8 nhan vien mau thuoc du 4 loai de demo nhanh
+    // Khoi tao 8 nhan vien mau co du lieu cham cong mau cho thang 1, 2, 3
     void khoiTaoDuLieuMau();
 };
 

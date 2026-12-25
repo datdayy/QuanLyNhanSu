@@ -9,7 +9,11 @@ private:
     std::string hoTen;
 
 public:
+    static const int SO_THANG = 12;
+
     static std::string trim(const std::string& s);
+    static bool laThangHopLe(int thang);
+    static int soNgayToiDaCuaThang(int thang);
 
     NhanVien(const std::string& ma, const std::string& ten);
     virtual ~NhanVien() = default;
@@ -21,12 +25,12 @@ public:
     // Cap nhat co kiem tra hop le (YC1)
     bool capNhatHoTen(const std::string& tenMoi);
 
-    // Cac ham thuan ao cho da hinh thuc chat (YC3)
-    virtual double tinhLuong() const = 0;
+    // Cac ham thuan ao cho da hinh thuc chat theo thang 1-12 (YC3)
+    virtual double tinhLuong(int thang) const = 0;
     virtual std::string getLoai() const = 0;
-    virtual std::string moTaChiTiet() const = 0;
-    virtual bool capNhatChamCong(double giaTri) = 0;
-    virtual std::string getDonViChamCong() const = 0;
+    virtual std::string moTaChiTiet(int thang) const = 0;
+    virtual bool capNhatChamCong(int thang, double giaTri) = 0;
+    virtual std::string getDonViChamCong(int thang) const = 0;
 };
 
 #endif // NHANVIEN_H
