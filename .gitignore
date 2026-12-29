@@ -2,6 +2,7 @@ build/
 *.o
 *.exe
 *.out
-*.csv
+test_*.csv
+data/bang_luong_xuat.csv
 .DS_Store
 .vscode/

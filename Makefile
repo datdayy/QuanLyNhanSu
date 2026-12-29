@@ -31,4 +31,4 @@ sanitize: $(CORE_SRCS) tests/test_runner.cpp
 	./$(TEST_BIN)_asan
 
 clean:
-	rm -rf build *.csv
+	rm -rf build test_*.csv data/bang_luong_xuat.csv

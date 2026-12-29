@@ -13,7 +13,8 @@ private:
 public:
     static const int NGAY_CONG_CHUAN = 22;
 
-    NVFullTime(const std::string& ma,
+    NVFullTime(int t,
+               const std::string& ma,
                const std::string& ten,
                double lcb,
                int ngayCong,
@@ -25,7 +26,6 @@ public:
     double getPhuCap() const;
     double getThuong() const;
 
-    bool capNhatLuongCoBan(double luongMoi);
     bool capNhatPhuCap(double phuCapMoi);
     bool capNhatThuong(double thuongMoi);
 
@@ -33,7 +33,9 @@ public:
     std::string getLoai() const override;
     std::string moTaChiTiet() const override;
     bool capNhatChamCong(double giaTri) override;
+    bool capNhatMucLuong(double mucMoi) override;
     std::string getDonViChamCong() const override;
+    std::string xuatDongDuLieuCSV() const override;
 };
 
 #endif // NVFULLTIME_H

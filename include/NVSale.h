@@ -13,7 +13,8 @@ private:
 public:
     static const int NGAY_CONG_CHUAN = 22;
 
-    NVSale(const std::string& ma,
+    NVSale(int t,
+           const std::string& ma,
            const std::string& ten,
            double lcb,
            int ngayCong,
@@ -25,7 +26,6 @@ public:
     double getDoanhSo() const;
     double getTiLeHoaHong() const;
 
-    bool capNhatLuongCoBan(double luongMoi);
     bool capNhatDoanhSo(double doanhSoMoi);
     bool capNhatTiLeHoaHong(double tiLeMoi);
 
@@ -33,7 +33,9 @@ public:
     std::string getLoai() const override;
     std::string moTaChiTiet() const override;
     bool capNhatChamCong(double giaTri) override;
+    bool capNhatMucLuong(double mucMoi) override;
     std::string getDonViChamCong() const override;
+    std::string xuatDongDuLieuCSV() const override;
 };
 
 #endif // NVSALE_H

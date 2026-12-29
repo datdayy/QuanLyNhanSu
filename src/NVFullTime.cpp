@@ -1,33 +1,34 @@
 #include "NVFullTime.h"
 
-#include <cmath>
 #include <iomanip>
 #include <sstream>
 #include <stdexcept>
 
 const int NVFullTime::NGAY_CONG_CHUAN;
 
-NVFullTime::NVFullTime(const std::string& ma,
+NVFullTime::NVFullTime(int t,
+                       const std::string& ma,
                        const std::string& ten,
                        double lcb,
                        int ngayCong,
                        double pc,
                        double mucThuong)
-    : NhanVien(ma, ten),
+    : NhanVien(t, ma, ten),
       luongCoBan(lcb),
       soNgayCong(ngayCong),
       phuCap(pc),
       thuong(mucThuong) {
-    if (!std::isfinite(luongCoBan) || luongCoBan <= 0.0) {
+    if (!(luongCoBan > 0.0 && luongCoBan <= 1e12)) {
         throw std::invalid_argument("Luong co ban NV Full-time phai > 0.");
     }
-    if (soNgayCong < 0 || soNgayCong > 31) {
-        throw std::invalid_argument("So ngay cong phai nam trong [0, 31].");
+    int maxNgay = soNgayToiDaCuaThang(getThang());
+    if (soNgayCong < 0 || soNgayCong > maxNgay) {
+        throw std::invalid_argument("So ngay cong khong hop le cho thang da chon.");
     }
-    if (!std::isfinite(phuCap) || phuCap < 0.0) {
+    if (!(phuCap >= 0.0 && phuCap <= 1e12)) {
         throw std::invalid_argument("Phu cap khong duoc am.");
     }
-    if (!std::isfinite(thuong) || thuong < 0.0) {
+    if (!(thuong >= 0.0 && thuong <= 1e12)) {
         throw std::invalid_argument("Thuong khong duoc am.");
     }
 }
@@ -48,16 +49,8 @@ double NVFullTime::getThuong() const {
     return thuong;
 }
 
-bool NVFullTime::capNhatLuongCoBan(double luongMoi) {
-    if (!std::isfinite(luongMoi) || luongMoi <= 0.0) {
-        return false;
-    }
-    luongCoBan = luongMoi;
-    return true;
-}
-
 bool NVFullTime::capNhatPhuCap(double phuCapMoi) {
-    if (!std::isfinite(phuCapMoi) || phuCapMoi < 0.0) {
+    if (!(phuCapMoi >= 0.0 && phuCapMoi <= 1e12)) {
         return false;
     }
     phuCap = phuCapMoi;
@@ -65,7 +58,7 @@ bool NVFullTime::capNhatPhuCap(double phuCapMoi) {
 }
 
 bool NVFullTime::capNhatThuong(double thuongMoi) {
-    if (!std::isfinite(thuongMoi) || thuongMoi < 0.0) {
+    if (!(thuongMoi >= 0.0 && thuongMoi <= 1e12)) {
         return false;
     }
     thuong = thuongMoi;
@@ -73,6 +66,9 @@ bool NVFullTime::capNhatThuong(double thuongMoi) {
 }
 
 double NVFullTime::tinhLuong() const {
+    if (soNgayCong == 0) {
+        return 0.0;
+    }
     double luongTheoNgay = luongCoBan * (static_cast<double>(soNgayCong) / NGAY_CONG_CHUAN);
     return luongTheoNgay + phuCap + thuong;
 }
@@ -85,24 +81,41 @@ std::string NVFullTime::moTaChiTiet() const {
     std::ostringstream os;
     os << std::fixed << std::setprecision(0)
        << "LCB: " << luongCoBan
-       << " | Ngay cong: " << soNgayCong << "/" << NGAY_CONG_CHUAN
+       << " | Cong: " << soNgayCong << "/" << NGAY_CONG_CHUAN
        << " | PC: " << phuCap
        << " | Thuong: " << thuong;
     return os.str();
 }
 
 bool NVFullTime::capNhatChamCong(double giaTri) {
-    if (!std::isfinite(giaTri) || giaTri < 0.0 || giaTri > 31.0) {
-        return false;
-    }
-    int ngayNguyen = static_cast<int>(giaTri);
-    if (std::fabs(giaTri - static_cast<double>(ngayNguyen)) > 1e-9) {
+    int ngayNguyen = 0;
+    if (!laSoNguyenHopLe(giaTri, 0, soNgayToiDaCuaThang(getThang()), ngayNguyen)) {
         return false;
     }
     soNgayCong = ngayNguyen;
     return true;
 }
 
+bool NVFullTime::capNhatMucLuong(double mucMoi) {
+    if (!(mucMoi > 0.0 && mucMoi <= 1e12)) {
+        return false;
+    }
+    luongCoBan = mucMoi;
+    return true;
+}
+
 std::string NVFullTime::getDonViChamCong() const {
-    return "so ngay cong (so nguyen 0-31)";
+    std::ostringstream os;
+    os << "so ngay cong thang " << getThang()
+       << " (so nguyen 0-" << soNgayToiDaCuaThang(getThang()) << ")";
+    return os.str();
+}
+
+std::string NVFullTime::xuatDongDuLieuCSV() const {
+    std::ostringstream os;
+    os << std::fixed << std::setprecision(0)
+       << getThang() << "," << getLoai() << ","
+       << getMaNV() << "," << getHoTen() << ","
+       << luongCoBan << "," << phuCap << "," << thuong << "," << soNgayCong;
+    return os.str();
 }

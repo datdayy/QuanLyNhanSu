@@ -1,24 +1,22 @@
 #include "NVPartTime.h"
 
-#include <cmath>
 #include <iomanip>
 #include <sstream>
 #include <stdexcept>
 
-const int NVPartTime::GIO_LAM_TOI_DA;
-
-NVPartTime::NVPartTime(const std::string& ma,
+NVPartTime::NVPartTime(int t,
+                       const std::string& ma,
                        const std::string& ten,
                        double gioLam,
                        double donGiaGio)
-    : NhanVien(ma, ten),
+    : NhanVien(t, ma, ten),
       soGioLam(gioLam),
       luongTheoGio(donGiaGio) {
-    if (!std::isfinite(soGioLam) || soGioLam < 0.0 ||
-        soGioLam > static_cast<double>(GIO_LAM_TOI_DA)) {
-        throw std::invalid_argument("So gio lam phai nam trong [0, 744].");
+    double maxGio = static_cast<double>(soNgayToiDaCuaThang(getThang()) * 24);
+    if (!(soGioLam >= 0.0 && soGioLam <= maxGio)) {
+        throw std::invalid_argument("So gio lam khong hop le cho thang da chon.");
     }
-    if (!std::isfinite(luongTheoGio) || luongTheoGio <= 0.0) {
+    if (!(luongTheoGio > 0.0 && luongTheoGio <= 1e12)) {
         throw std::invalid_argument("Luong theo gio phai > 0.");
     }
 }
@@ -29,14 +27,6 @@ double NVPartTime::getSoGioLam() const {
 
 double NVPartTime::getLuongTheoGio() const {
     return luongTheoGio;
-}
-
-bool NVPartTime::capNhatLuongTheoGio(double donGiaMoi) {
-    if (!std::isfinite(donGiaMoi) || donGiaMoi <= 0.0) {
-        return false;
-    }
-    luongTheoGio = donGiaMoi;
-    return true;
 }
 
 double NVPartTime::tinhLuong() const {
@@ -57,14 +47,35 @@ std::string NVPartTime::moTaChiTiet() const {
 }
 
 bool NVPartTime::capNhatChamCong(double giaTri) {
-    if (!std::isfinite(giaTri) || giaTri < 0.0 ||
-        giaTri > static_cast<double>(GIO_LAM_TOI_DA)) {
+    double maxGio = static_cast<double>(soNgayToiDaCuaThang(getThang()) * 24);
+    if (!(giaTri >= 0.0 && giaTri <= maxGio)) {
         return false;
     }
     soGioLam = giaTri;
     return true;
 }
 
+bool NVPartTime::capNhatMucLuong(double mucMoi) {
+    if (!(mucMoi > 0.0 && mucMoi <= 1e12)) {
+        return false;
+    }
+    luongTheoGio = mucMoi;
+    return true;
+}
+
 std::string NVPartTime::getDonViChamCong() const {
-    return "so gio lam (0-744)";
+    std::ostringstream os;
+    os << "so gio lam thang " << getThang()
+       << " (0-" << (soNgayToiDaCuaThang(getThang()) * 24) << ")";
+    return os.str();
+}
+
+std::string NVPartTime::xuatDongDuLieuCSV() const {
+    std::ostringstream os;
+    os << std::fixed << std::setprecision(0)
+       << getThang() << "," << getLoai() << ","
+       << getMaNV() << "," << getHoTen() << ","
+       << luongTheoGio << ",0,0,"
+       << std::setprecision(1) << soGioLam;
+    return os.str();
 }

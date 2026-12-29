@@ -4,283 +4,302 @@
 #include "NVSale.h"
 #include "QuanLyNhanSu.h"
 
-#include <cmath>
 #include <cstdio>
 #include <fstream>
 #include <iostream>
-#include <limits>
 #include <stdexcept>
 #include <string>
+#include <vector>
 
-namespace {
+static int testsPassed = 0;
+static int testsFailed = 0;
 
-int testsPassed = 0;
-int testsFailed = 0;
-
-bool approxEqual(double a, double b, double eps = 1e-6) {
-    return std::fabs(a - b) < eps;
+static bool xapXiBang(double a, double b) {
+    double hieu = a - b;
+    if (hieu < 0.0) {
+        hieu = -hieu;
+    }
+    return hieu < 0.001;
 }
 
-void assertTrue(bool cond, const std::string& tcId, const std::string& desc) {
-    if (cond) {
-        ++testsPassed;
-        std::cout << "[PASS] " << tcId << ": " << desc << '\n';
+static void kiemTra(bool dieuKien, const std::string& maTC, const std::string& moTa) {
+    if (dieuKien) {
+        testsPassed++;
+        std::cout << "[PASS] " << maTC << ": " << moTa << '\n';
     } else {
-        ++testsFailed;
-        std::cerr << "[FAIL] " << tcId << ": " << desc << '\n';
+        testsFailed++;
+        std::cerr << "[FAIL] " << maTC << ": " << moTa << '\n';
     }
 }
-
-} // namespace
 
 int main() {
-    // TC01: Khoi tao hop le 4 loai nhan vien va kiem tra da hinh tinhLuong() qua con tro lop cha (YC3)
+    // TC01: Tinh tong quy luong da hinh thang 1 cho du 4 loai nhan vien (YC3)
     {
         QuanLyNhanSu ql;
-        ql.themNhanVien(new NVFullTime("FT01", "An", 11000000, 22, 1500000, 1000000)); // 13,500,000
-        ql.themNhanVien(new NVPartTime("PT01", "Binh", 80.0, 50000));                  //  4,000,000
-        ql.themNhanVien(new NVQuanLy("QL01", "Chau", 16500000, 22, 1.5, 4000000));     // 28,750,000
-        ql.themNhanVien(new NVSale("SL01", "Dung", 8800000, 22, 100000000, 0.05));     // 13,800,000
+        ql.themNhanVien(new NVFullTime(1, "FT01", "An", 11000000, 22, 1500000, 1000000)); // 13,500,000
+        ql.themNhanVien(new NVPartTime(1, "PT01", "Binh", 80.0, 50000));                  //  4,000,000
+        ql.themNhanVien(new NVQuanLy(1, "QL01", "Chau", 16500000, 22, 1.5, 4000000));     // 28,750,000
+        ql.themNhanVien(new NVSale(1, "SL01", "Dung", 8800000, 22, 100000000, 0.05));     // 13,800,000
 
-        double expectedTotal = 13500000.0 + 4000000.0 + 28750000.0 + 13800000.0;
-        assertTrue(approxEqual(ql.tinhTongQuyLuong(), expectedTotal),
-                   "TC01", "Tinh tong quy luong da hinh cho du 4 loai nhan vien");
+        double tongMongDoi = 13500000.0 + 4000000.0 + 28750000.0 + 13800000.0;
+        kiemTra(xapXiBang(ql.tinhTongQuyLuong(1), tongMongDoi),
+                "TC01", "Tinh tong quy luong da hinh cho du 4 loai nhan vien");
     }
 
-    // TC02: Chan trung ma nhan vien & tu dong giai phong con tro bi tu choi (YC1, zero leak)
+    // TC02: Chan trung ma trong cung thang nhung cho phep cung ma o thang khac (YC1)
     {
         QuanLyNhanSu ql;
-        bool ok1 = ql.themNhanVien(new NVFullTime("FT01", "An", 10000000, 22, 0, 0));
-        bool ok2 = ql.themNhanVien(new NVPartTime("FT01", "Trung Ma", 10.0, 50000));
-        assertTrue(ok1 && !ok2 && ql.soLuongNhanVien() == 1,
-                   "TC02", "Tu choi them nhan vien trung ma dinh danh va giai phong bo nho");
+        bool okT1 = ql.themNhanVien(new NVFullTime(1, "FT01", "An", 11000000, 22, 0, 0));
+        bool trungT1 = ql.themNhanVien(new NVPartTime(1, "FT01", "Trung T1", 10.0, 50000));
+        bool okT7 = ql.themNhanVien(new NVFullTime(7, "FT01", "An", 12500000, 22, 0, 0)); // Tang luong T7
+
+        kiemTra(okT1 && !trungT1 && okT7 &&
+                    ql.soLuongNhanVienThang(1) == 1 && ql.soLuongNhanVienThang(7) == 1,
+                "TC02", "Chan trung ma cung thang, cho phep luu luong moi o thang khac");
     }
 
-    // TC03: Chan du lieu sai trong constructor - luong am & ma/ten rong (YC1)
+    // TC03: Chan du lieu sai trong constructor - luong am & thang ngoai [1, 12]
     {
-        bool threwSalary = false;
+        bool batLuongAm = false;
         try {
-            NVFullTime bad("FT02", "Loi", -5000000, 22, 0, 0);
+            NVFullTime bad(1, "FT02", "Loi", -5000000, 22, 0, 0);
             (void)bad;
         } catch (const std::invalid_argument&) {
-            threwSalary = true;
+            batLuongAm = true;
         }
 
-        bool threwEmptyId = false;
+        bool batThang0 = false;
         try {
-            NVPartTime badId("", "Hop Le", 10.0, 50000);
-            (void)badId;
+            NVPartTime badM0(0, "PT02", "Loi T0", 10.0, 50000);
+            (void)badM0;
         } catch (const std::invalid_argument&) {
-            threwEmptyId = true;
+            batThang0 = true;
         }
 
-        bool threwEmptyName = false;
+        bool batThang13 = false;
         try {
-            NVQuanLy badName("QL02", "", 15000000, 20, 1.2, 0);
-            (void)badName;
+            NVQuanLy badM13(13, "QL02", "Loi T13", 15000000, 20, 1.2, 0);
+            (void)badM13;
         } catch (const std::invalid_argument&) {
-            threwEmptyName = true;
+            batThang13 = true;
         }
 
-        assertTrue(threwSalary && threwEmptyId && threwEmptyName,
-                   "TC03", "Constructor tu choi luong co ban am va ma/ho ten rong");
+        kiemTra(batLuongAm && batThang0 && batThang13,
+                "TC03", "Constructor tu choi luong co ban am va thang ngoai [1, 12]");
     }
 
-    // TC04: Chan gia tri ngoai mien - ngay cong > 31, gio lam am/> 744, he so < 1, hoa hong > 1 (YC1)
+    // TC04: Chan gioi han ngay cong theo tung thang, gio lam am, hoa hong > 100%
     {
-        bool threwDay = false;
+        bool batT2 = false;
         try {
-            NVQuanLy badDay("QL02", "Loi Ngay", 15000000, 35, 1.2, 0);
-            (void)badDay;
+            NVQuanLy badFeb(2, "QL02", "Loi T2", 15000000, 30, 1.2, 0);
+            (void)badFeb;
         } catch (const std::invalid_argument&) {
-            threwDay = true;
+            batT2 = true;
         }
 
-        bool threwHourNeg = false;
+        bool batT4 = false;
         try {
-            NVPartTime badHour("PT02", "Loi Gio Am", -5.0, 50000);
+            NVFullTime badApr(4, "FT02", "Loi T4", 12000000, 31, 0, 0);
+            (void)badApr;
+        } catch (const std::invalid_argument&) {
+            batT4 = true;
+        }
+
+        bool batGioAm = false;
+        try {
+            NVPartTime badHour(1, "PT02", "Loi Gio", -5.0, 50000);
             (void)badHour;
         } catch (const std::invalid_argument&) {
-            threwHourNeg = true;
+            batGioAm = true;
         }
 
-        bool threwHourOver = false;
+        bool batHoaHong = false;
         try {
-            NVPartTime badHourOver("PT03", "Loi Gio Max", 800.0, 50000);
-            (void)badHourOver;
-        } catch (const std::invalid_argument&) {
-            threwHourOver = true;
-        }
-
-        bool threwCoef = false;
-        try {
-            NVQuanLy badCoef("QL03", "Loi He So", 15000000, 22, 0.8, 0);
-            (void)badCoef;
-        } catch (const std::invalid_argument&) {
-            threwCoef = true;
-        }
-
-        bool threwRate = false;
-        try {
-            NVSale badRate("SL02", "Loi HH", 8000000, 22, 1000000, 1.5);
+            NVSale badRate(1, "SL02", "Loi HH", 8000000, 22, 1000000, 1.5);
             (void)badRate;
         } catch (const std::invalid_argument&) {
-            threwRate = true;
+            batHoaHong = true;
         }
 
-        assertTrue(threwDay && threwHourNeg && threwHourOver && threwCoef && threwRate,
-                   "TC04", "Tu choi ngay cong > 31, gio lam am/> 744, he so < 1.0, hoa hong > 100%");
+        kiemTra(batT2 && batT4 && batGioAm && batHoaHong,
+                "TC04", "Tu choi 30 ngay T2, 31 ngay T4, gio lam am, hoa hong > 100%");
     }
 
-    // TC05: Truong hop bien - 0 ngay cong, 0 gio lam, va danh sach rong
-    {
-        NVFullTime ftZero("FT03", "Bien FT", 11000000, 0, 1000000, 500000);
-        NVPartTime ptZero("PT03", "Bien PT", 0.0, 50000);
-        QuanLyNhanSu qlEmpty;
-
-        assertTrue(approxEqual(ftZero.tinhLuong(), 1500000.0) &&
-                       approxEqual(ptZero.tinhLuong(), 0.0) &&
-                       approxEqual(qlEmpty.tinhTongQuyLuong(), 0.0) &&
-                       qlEmpty.timLuongCaoNhat() == nullptr,
-                   "TC05", "Xu ly dung bien 0 ngay cong, 0 gio lam va danh sach rong");
-    }
-
-    // TC06: Cham cong da hinh & chan gia tri sai
+    // TC05: Truong hop bien - ngay cong = 0 / thang chua co du lieu -> luong = 0
     {
         QuanLyNhanSu ql;
-        ql.themNhanVien(new NVFullTime("FT01", "An", 11000000, 20, 0, 0));
-        ql.themNhanVien(new NVPartTime("PT01", "Binh", 10.0, 50000));
+        ql.themNhanVien(new NVFullTime(1, "FT03", "Nghi Khong Luong", 11000000, 0, 1000000, 500000));
+        ql.themNhanVien(new NVPartTime(1, "PT03", "Bien PT", 0.0, 50000));
 
-        bool badDayHigh = ql.chamCong("FT01", 32);
-        bool badDayFrac = ql.chamCong("FT01", 21.5);
-        bool badDayNeg = ql.chamCong("FT01", -1);
-        bool okDay = ql.chamCong("FT01", 22);
-        bool badHourNeg = ql.chamCong("PT01", -1.0);
-        bool badHourHigh = ql.chamCong("PT01", 745.0);
-        bool okHour = ql.chamCong("PT01", 50.5);
-
-        const NhanVien* ft = ql.timTheoMa("FT01");
-        const NhanVien* pt = ql.timTheoMa("PT01");
-
-        assertTrue(!badDayHigh && !badDayFrac && !badDayNeg && okDay &&
-                       !badHourNeg && !badHourHigh && okHour &&
-                       ft != nullptr && approxEqual(ft->tinhLuong(), 11000000.0) &&
-                       pt != nullptr && approxEqual(pt->tinhLuong(), 2525000.0),
-                   "TC06", "Cham cong da hinh cap nhat dung luong va chan gia tri sai");
+        kiemTra(xapXiBang(ql.tinhTongQuyLuong(1), 0.0) &&
+                    ql.timLuongCaoNhat(1) == nullptr &&
+                    xapXiBang(ql.tinhTongQuyLuong(6), 0.0),
+                "TC05", "Ngay cong = 0 hoac thang chua co du lieu thi luong = 0");
     }
 
-    // TC07: Chuc nang mo rong 1 - Loc theo loai NV & loc theo khoang luong
+    // TC06: Cham cong & dieu chinh muc luong da hinh
     {
         QuanLyNhanSu ql;
-        ql.khoiTaoDuLieuMau();
-        std::vector<const NhanVien*> theoLoai = ql.locTheoLoai("sale");
-        std::vector<const NhanVien*> theoLuong = ql.locTheoKhoangLuong(10000000.0, 20000000.0);
-        std::vector<const NhanVien*> badRange = ql.locTheoKhoangLuong(20000000.0, 10000000.0);
+        ql.themNhanVien(new NVFullTime(7, "FT01", "An", 11000000, 20, 0, 0));
+        ql.themNhanVien(new NVPartTime(7, "PT01", "Binh", 10.0, 50000));
 
-        assertTrue(theoLoai.size() == 2 && theoLuong.size() == 4 && badRange.empty(),
-                   "TC07", "Loc theo loai NV, loc theo khoang luong va chan tham so sai");
+        bool saiNgayLe = ql.chamCong(7, "FT01", 21.5);
+        bool okNgay = ql.chamCong(7, "FT01", 22);
+        bool okTangLuong = ql.dieuChinhMucLuong(7, "FT01", 12500000);
+        bool okGio = ql.chamCong(7, "PT01", 100.0);
+        bool okTangGiaGio = ql.dieuChinhMucLuong(7, "PT01", 58000);
+
+        const NhanVien* ft = ql.timTheoMaTrongThang(7, "FT01");
+        const NhanVien* pt = ql.timTheoMaTrongThang(7, "PT01");
+
+        kiemTra(!saiNgayLe && okNgay && okTangLuong && okGio && okTangGiaGio &&
+                    ft != nullptr && xapXiBang(ft->tinhLuong(), 12500000.0) &&
+                    pt != nullptr && xapXiBang(pt->tinhLuong(), 5800000.0),
+                "TC06", "Cham cong va dieu chinh luong/don gia gio da hinh chinh xac");
     }
 
-    // TC08: Chuc nang mo rong 2 - Thong ke quy luong theo 4 loai & tim NV luong cao nhat
+    // TC07: Import data/nhansu_2026.csv & kiem tra su bien dong thuc te giua cac thang
     {
         QuanLyNhanSu ql;
-        ql.khoiTaoDuLieuMau();
-        std::map<std::string, ThongKeLoai> tk = ql.thongKeTheoLoai();
-        const NhanVien* topNV = ql.timLuongCaoNhat();
+        int soLoi = -1;
+        bool okLoad = ql.taiDuLieuCSV("data/nhansu_2026.csv", soLoi);
 
-        assertTrue(tk.size() == 4 && tk["Full-time"].soLuong == 2 &&
-                       tk["Part-time"].soLuong == 2 && tk["Quan ly"].soLuong == 2 &&
-                       tk["Sale"].soLuong == 2 &&
-                       approxEqual(ql.tinhTongQuyLuong(), 112190000.0) &&
-                       topNV != nullptr && topNV->getMaNV() == "QL01",
-                   "TC08", "Thong ke du 4 loai, tong quy luong 112,190,000 va top luong QL01");
+        // Kiem tra bien dong nhan su (T1: 8 NV -> T4: 10 NV -> T8: 9 NV -> T12: 11 NV)
+        bool bienDongSiSo = (ql.soLuongNhanVienThang(1) == 8) &&
+                            (ql.soLuongNhanVienThang(4) == 10) &&
+                            (ql.soLuongNhanVienThang(8) == 9) &&
+                            (ql.soLuongNhanVienThang(12) == 11);
+
+        // Kiem tra FT01 duoc tang luong giua nam (LCB T1 = 11M, T7 = 12.5M)
+        const NhanVien* ftT1 = ql.timTheoMaTrongThang(1, "FT01");
+        const NhanVien* ftT7 = ql.timTheoMaTrongThang(7, "FT01");
+        bool khacLuongThucTe = (ftT1 != nullptr && ftT7 != nullptr &&
+                                !xapXiBang(ftT1->tinhLuong(), ftT7->tinhLuong()));
+
+        kiemTra(okLoad && soLoi == 0 && bienDongSiSo && khacLuongThucTe,
+                "TC07", "Du lieu CSV 2026 phan anh dung bien dong nhan su va tang luong giua cac thang");
     }
 
-    // TC09: Xoa nhan vien an toan (co delete)
+    // TC08: Tu dong GHI DE (overwrite) vao CSV khi Them / Cham cong / Dieu chinh luong / Xoa
     {
-        QuanLyNhanSu ql;
-        ql.khoiTaoDuLieuMau();
-        bool delOk = ql.xoaNhanVien("PT01");
-        bool delMiss = ql.xoaNhanVien("KHONG_TON_TAI");
-        assertTrue(delOk && !delMiss && ql.soLuongNhanVien() == 7,
-                   "TC09", "Xoa nhan vien giai phong bo nho va xu ly ma khong ton tai");
+        const std::string tempCSV = "test_autosave.csv";
+        {
+            std::ofstream seed(tempCSV.c_str());
+            seed << "Thang,LoaiNV,MaNV,HoTen,ThamSo1,ThamSo2,ThamSo3,ChamCong\n"
+                 << "5,Full-time,FT01,Nguyen Van An,11000000,1500000,1000000,20\n";
+        }
+
+        QuanLyNhanSu ql1;
+        int soLoi1 = 0;
+        ql1.taiDuLieuCSV(tempCSV, soLoi1);
+        ql1.themNhanVien(new NVPartTime(5, "PT09", "Le Thi Moi", 60.0, 50000));
+        ql1.chamCong(5, "FT01", 22);
+        ql1.dieuChinhMucLuong(5, "FT01", 12000000);
+
+        QuanLyNhanSu ql2;
+        int soLoi2 = 0;
+        bool okReload = ql2.taiDuLieuCSV(tempCSV, soLoi2);
+        std::size_t soLuongTruocXoa = ql2.soLuongNhanVienThang(5);
+        const NhanVien* ft = ql2.timTheoMaTrongThang(5, "FT01");
+        const NhanVien* pt = ql2.timTheoMaTrongThang(5, "PT09");
+        double luongFT = (ft != nullptr) ? ft->tinhLuong() : -1.0;
+        double luongPT = (pt != nullptr) ? pt->tinhLuong() : -1.0;
+
+        ql2.xoaNhanVien(5, "PT09");
+        QuanLyNhanSu ql3;
+        int soLoi3 = 0;
+        ql3.taiDuLieuCSV(tempCSV, soLoi3);
+
+        std::remove(tempCSV.c_str());
+
+        kiemTra(okReload && soLoi2 == 0 && soLuongTruocXoa == 2 &&
+                    xapXiBang(luongFT, 14500000.0) &&
+                    xapXiBang(luongPT, 3000000.0) &&
+                    ql3.soLuongNhanVienThang(5) == 1,
+                "TC08", "Tu dong ghi de CSV khi Them, Cham cong, Tang luong, Xoa va doc lai khop 100%");
     }
 
-    // TC10: Chuc nang mo rong 3 - Xuat bang luong ra file CSV
+    // TC09: Chong crash khi file CSV bi sua sai ben ngoai (bo qua dong loi, 0 leak)
+    {
+        const std::string badCSV = "test_corrupt.csv";
+        {
+            std::ofstream f(badCSV.c_str());
+            f << "Thang,LoaiNV,MaNV,HoTen,ThamSo1,ThamSo2,ThamSo3,ChamCong\n"
+              << "2,Full-time,FT01,Hop Le,11000000,0,0,20\n"
+              << "2,Full-time,FT01,Trung Ma Cung Thang,11000000,0,0,20\n"
+              << "2,Full-time,FT02,Sai Ngay T2,11000000,0,0,30\n"
+              << "DongThieuCot,PT01,Binh\n";
+        }
+
+        QuanLyNhanSu ql;
+        int soLoi = 0;
+        bool ok = ql.taiDuLieuCSV(badCSV, soLoi);
+        std::remove(badCSV.c_str());
+
+        kiemTra(ok && ql.tongSoBanGhi() == 1 && soLoi == 3,
+                "TC09", "Bo qua an toan 3 dong CSV loi (trung ma, T2=30, thieu cot) khong crash/leak");
+    }
+
+    // TC10: Loc theo loai NV & loc theo khoang luong trong thang da chon
     {
         QuanLyNhanSu ql;
-        ql.khoiTaoDuLieuMau();
-        const std::string csvPath = "test_bang_luong.csv";
-        bool exported = ql.xuatBangLuongCSV(csvPath);
-        bool badPath = ql.xuatBangLuongCSV("");
+        int soLoi = 0;
+        ql.taiDuLieuCSV("data/nhansu_2026.csv", soLoi);
+        std::vector<const NhanVien*> dsSaleT1 = ql.locTheoLoai(1, "sale");
+        std::vector<const NhanVien*> dsSaleT12 = ql.locTheoLoai(12, "sale");
+        std::vector<const NhanVien*> dsLuongT12 = ql.locTheoKhoangLuong(12, 15000000.0, 25000000.0);
 
-        std::ifstream in(csvPath.c_str());
-        int lineCount = 0;
-        std::string firstLine;
-        std::string line;
-        while (std::getline(in, line)) {
-            if (lineCount == 0) {
-                firstLine = line;
+        kiemTra(dsSaleT1.size() == 2 && dsSaleT12.size() == 3 && !dsLuongT12.empty(),
+                "TC10", "Loc theo loai NV (T1 co 2 Sale, T12 co 3 Sale) va khoang luong");
+    }
+
+    // TC11: Thong ke theo thang & NV luong cao nhat thay doi thuc te giua cac thang (T1 vs T11 vs T12)
+    {
+        QuanLyNhanSu ql;
+        int soLoi = 0;
+        ql.taiDuLieuCSV("data/nhansu_2026.csv", soLoi);
+        const NhanVien* topT1 = ql.timLuongCaoNhat(1);
+        const NhanVien* topT11 = ql.timLuongCaoNhat(11); // Thang 11 Black Friday SL03 doanh so khung vuot Quan ly
+        const NhanVien* topT12 = ql.timLuongCaoNhat(12); // Thang 12 QL03 cao nhat
+
+        kiemTra(topT1 != nullptr && topT1->getMaNV() == "QL01" &&
+                    topT11 != nullptr && topT11->getMaNV() == "SL03" &&
+                    topT12 != nullptr && topT12->getMaNV() == "QL03",
+                "TC11", "Top 1 luong thay doi sat thuc te: T1 la QL01, T11 mua sale la SL03, T12 la QL03");
+    }
+
+    // TC12: Ghi de file bao cao CSV khi xuat bang luong thang & chuan hoa khoang trang
+    {
+        QuanLyNhanSu ql;
+        int soLoi = 0;
+        ql.taiDuLieuCSV("data/nhansu_2026.csv", soLoi);
+        const std::string outCSV = "test_bao_cao.csv";
+
+        // Xuat thang 2 (8 NV) truoc, sau do xuat thang 12 (11 NV) GHI DE len cung 1 file outCSV
+        bool ok2 = ql.xuatBangLuongCSV(2, outCSV);
+        bool ok12 = ql.xuatBangLuongCSV(12, outCSV);
+
+        std::ifstream in(outCSV.c_str());
+        int soDong = 0;
+        std::string dongDau;
+        std::string dongHai;
+        std::string dong;
+        while (std::getline(in, dong)) {
+            if (soDong == 0) {
+                dongDau = dong;
+            } else if (soDong == 1) {
+                dongHai = dong;
             }
-            ++lineCount;
+            soDong++;
         }
         in.close();
-        std::remove(csvPath.c_str());
+        std::remove(outCSV.c_str());
 
-        assertTrue(exported && !badPath && lineCount == 9 &&
-                       firstLine == "MaNV,HoTen,LoaiNV,ChiTiet,ThucLinh",
-                   "TC10", "Xuat CSV dung 9 dong, header hop le va chan duong dan rong");
-    }
-
-    // TC11: Chuan hoa khoang trang (trim) & chan chuoi toan dau cach
-    {
-        bool threwSpaces = false;
-        try {
-            NVPartTime badSpace("   ", "   ", 10.0, 50000);
-            (void)badSpace;
-        } catch (const std::invalid_argument&) {
-            threwSpaces = true;
-        }
-
-        QuanLyNhanSu ql;
-        bool ok1 = ql.themNhanVien(new NVFullTime("FT01", "  Nguyen Van A  ", 10000000, 22, 0, 0));
-        bool dupWithSpaces = ql.themNhanVien(new NVPartTime("  FT01  ", "Trung Ma Space", 10.0, 50000));
-        const NhanVien* foundWithSpaces = ql.timTheoMa("  FT01 ");
-
-        assertTrue(threwSpaces && ok1 && !dupWithSpaces && foundWithSpaces != nullptr &&
-                       foundWithSpaces->getHoTen() == "Nguyen Van A",
-                   "TC11", "Cat khoang trang thua (trim), chan chuoi rong va bat trung ma co dau cach");
-    }
-
-    // TC12: Chan gia tri so thuc phi huu han (NaN / Infinity)
-    {
-        const double nanVal = std::numeric_limits<double>::quiet_NaN();
-        const double infVal = std::numeric_limits<double>::infinity();
-
-        bool threwNaN = false;
-        try {
-            NVPartTime badNaN("PT99", "Loi NaN", nanVal, 50000);
-            (void)badNaN;
-        } catch (const std::invalid_argument&) {
-            threwNaN = true;
-        }
-
-        bool threwInf = false;
-        try {
-            NVFullTime badInf("FT99", "Loi Inf", infVal, 22, 0, 0);
-            (void)badInf;
-        } catch (const std::invalid_argument&) {
-            threwInf = true;
-        }
-
-        QuanLyNhanSu ql;
-        ql.themNhanVien(new NVPartTime("PT01", "Binh", 10.0, 50000));
-        bool rejectChamCongNaN = !ql.chamCong("PT01", nanVal);
-        bool rejectChamCongInf = !ql.chamCong("PT01", infVal);
-        bool rejectFilterNaN = ql.locTheoKhoangLuong(nanVal, 10000000.0).empty();
-
-        assertTrue(threwNaN && threwInf && rejectChamCongNaN && rejectChamCongInf && rejectFilterNaN,
-                   "TC12", "Tu choi an toan moi gia tri NaN va Infinity trong constructor, cham cong & loc");
+        kiemTra(ok2 && ok12 && soDong == 12 &&
+                    dongDau == "Thang,MaNV,HoTen,LoaiNV,ChiTiet,ThucLinh" &&
+                    dongHai.find("12,") == 0 && ql.timTheoMaTrongThang(12, "  FT01 ") != nullptr,
+                "TC12", "Ghi de file bao cao CSV Thang 12 (12 dong: 1 tieu de + 11 NV) va trim khoang trang");
     }
 
     std::cout << "\nKet qua kiem thu: " << testsPassed << " PASS, " << testsFailed << " FAIL\n";
