@@ -358,7 +358,7 @@ int main() {
         std::cout << "\n==========================================================\n"
                   << "   HE THONG QUAN LY NHAN SU & TINH LUONG\n"
                   << "   [Thang dang xu ly: Thang " << thangDangXuLy
-                  << " (" << ql.soLuongNhanVienThang(thangDangXuLy) << " NV)]"
+                  << " (" << ql.soLuongNhanVienThang(thangDangXuLy) << " NV)]" << "\n"
                   << ""
                   << "==========================================================\n"
                   << "1. Xem bang luong Thang " << thangDangXuLy << "\n"

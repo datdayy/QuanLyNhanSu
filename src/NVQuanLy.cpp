@@ -49,21 +49,6 @@ double NVQuanLy::getPhuCapChucVu() const {
     return phuCapChucVu;
 }
 
-bool NVQuanLy::capNhatHeSoChucVu(double heSoMoi) {
-    if (!(heSoMoi >= 1.0 && heSoMoi <= 100.0)) {
-        return false;
-    }
-    heSoChucVu = heSoMoi;
-    return true;
-}
-
-bool NVQuanLy::capNhatPhuCapChucVu(double phuCapMoi) {
-    if (!(phuCapMoi >= 0.0 && phuCapMoi <= 1e12)) {
-        return false;
-    }
-    phuCapChucVu = phuCapMoi;
-    return true;
-}
 
 double NVQuanLy::tinhLuong() const {
     if (soNgayCong == 0) {

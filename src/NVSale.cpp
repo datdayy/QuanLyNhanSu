@@ -49,22 +49,6 @@ double NVSale::getTiLeHoaHong() const {
     return tiLeHoaHong;
 }
 
-bool NVSale::capNhatDoanhSo(double doanhSoMoi) {
-    if (!(doanhSoMoi >= 0.0 && doanhSoMoi <= 1e13)) {
-        return false;
-    }
-    doanhSo = doanhSoMoi;
-    return true;
-}
-
-bool NVSale::capNhatTiLeHoaHong(double tiLeMoi) {
-    if (!(tiLeMoi >= 0.0 && tiLeMoi <= 1.0)) {
-        return false;
-    }
-    tiLeHoaHong = tiLeMoi;
-    return true;
-}
-
 double NVSale::tinhLuong() const {
     if (soNgayCong == 0) {
         return 0.0;

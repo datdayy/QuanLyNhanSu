@@ -26,8 +26,6 @@ public:
     double getDoanhSo() const;
     double getTiLeHoaHong() const;
 
-    bool capNhatDoanhSo(double doanhSoMoi);
-    bool capNhatTiLeHoaHong(double tiLeMoi);
 
     double tinhLuong() const override;
     std::string getLoai() const override;

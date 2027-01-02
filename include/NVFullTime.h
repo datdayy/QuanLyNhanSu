@@ -25,10 +25,7 @@ public:
     int getSoNgayCong() const;
     double getPhuCap() const;
     double getThuong() const;
-
-    bool capNhatPhuCap(double phuCapMoi);
-    bool capNhatThuong(double thuongMoi);
-
+    
     double tinhLuong() const override;
     std::string getLoai() const override;
     std::string moTaChiTiet() const override;

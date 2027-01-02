@@ -26,9 +26,6 @@ public:
     double getHeSoChucVu() const;
     double getPhuCapChucVu() const;
 
-    bool capNhatHeSoChucVu(double heSoMoi);
-    bool capNhatPhuCapChucVu(double phuCapMoi);
-
     double tinhLuong() const override;
     std::string getLoai() const override;
     std::string moTaChiTiet() const override;

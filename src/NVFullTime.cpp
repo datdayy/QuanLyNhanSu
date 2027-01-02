@@ -49,21 +49,6 @@ double NVFullTime::getThuong() const {
     return thuong;
 }
 
-bool NVFullTime::capNhatPhuCap(double phuCapMoi) {
-    if (!(phuCapMoi >= 0.0 && phuCapMoi <= 1e12)) {
-        return false;
-    }
-    phuCap = phuCapMoi;
-    return true;
-}
-
-bool NVFullTime::capNhatThuong(double thuongMoi) {
-    if (!(thuongMoi >= 0.0 && thuongMoi <= 1e12)) {
-        return false;
-    }
-    thuong = thuongMoi;
-    return true;
-}
 
 double NVFullTime::tinhLuong() const {
     if (soNgayCong == 0) {
