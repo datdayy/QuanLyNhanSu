@@ -6,153 +6,150 @@
 classDiagram
     class NhanVien {
         <<abstract>>
-        -int thang
-        -string maNV
-        -string hoTen
-        +SO_THANG$ : int = 12
-        +trim(s)$ string
-        +lamSachChuoiCSV(s)$ string
-        +laThangHopLe(t)$ bool
-        +soNgayToiDaCuaThang(t)$ int
-        +laSoNguyenHopLe(giaTri, minVal, maxVal, kqNguyen)$ bool
-        +NhanVien(t, ma, ten)
-        +virtual ~NhanVien()
+        -thang : int
+        -maNV : string
+        -hoTen : string
+        +SO_THANG$ : const int = 12
+        +trim(s : const string&)$ string
+        +lamSachChuoiCSV(s : const string&)$ string
+        +laThangHopLe(t : int)$ bool
+        +soNgayToiDaCuaThang(t : int)$ int
+        +laSoNguyenHopLe(giaTri : double, minVal : int, maxVal : int, kqNguyen : int&)$ bool
+        +NhanVien(t : int, ma : const string&, ten : const string&)
+        +~NhanVien()*
         +getThang() int
         +getMaNV() const string&
         +getHoTen() const string&
-        +capNhatHoTen(tenMoi) bool
+        +capNhatHoTen(tenMoi : const string&) bool
         +tinhLuong()* double
         +getLoai()* string
         +moTaChiTiet()* string
-        +capNhatChamCong(giaTri)* bool
-        +capNhatMucLuong(mucMoi)* bool
+        +capNhatChamCong(giaTri : double)* bool
+        +capNhatMucLuong(mucMoi : double)* bool
         +getDonViChamCong()* string
         +xuatDongDuLieuCSV()* string
     }
 
     class NVFullTime {
-        -double luongCoBan
-        -int soNgayCong
-        -double phuCap
-        -double thuong
-        +NGAY_CONG_CHUAN$ : int = 22
-        +NVFullTime(t, ma, ten, lcb, ngayCong, pc, mucThuong)
+        -luongCoBan : double
+        -soNgayCong : int
+        -phuCap : double
+        -thuong : double
+        +NGAY_CONG_CHUAN$ : const int = 22
+        +NVFullTime(t : int, ma : const string&, ten : const string&, lcb : double, ngayCong : int, pc : double, mucThuong : double)
         +getLuongCoBan() double
         +getSoNgayCong() int
         +getPhuCap() double
         +getThuong() double
-        +capNhatPhuCap(phuCapMoi) bool
-        +capNhatThuong(thuongMoi) bool
         +tinhLuong() double
         +getLoai() string
         +moTaChiTiet() string
-        +capNhatChamCong(giaTri) bool
-        +capNhatMucLuong(mucMoi) bool
+        +capNhatChamCong(giaTri : double) bool
+        +capNhatMucLuong(mucMoi : double) bool
         +getDonViChamCong() string
         +xuatDongDuLieuCSV() string
     }
 
     class NVPartTime {
-        -double soGioLam
-        -double luongTheoGio
-        +NVPartTime(t, ma, ten, gioLam, donGiaGio)
+        -soGioLam : double
+        -luongTheoGio : double
+        +NVPartTime(t : int, ma : const string&, ten : const string&, gioLam : double, donGiaGio : double)
         +getSoGioLam() double
         +getLuongTheoGio() double
         +tinhLuong() double
         +getLoai() string
         +moTaChiTiet() string
-        +capNhatChamCong(giaTri) bool
-        +capNhatMucLuong(mucMoi) bool
+        +capNhatChamCong(giaTri : double) bool
+        +capNhatMucLuong(mucMoi : double) bool
         +getDonViChamCong() string
         +xuatDongDuLieuCSV() string
     }
 
     class NVQuanLy {
-        -double luongCoBan
-        -int soNgayCong
-        -double heSoChucVu
-        -double phuCapChucVu
-        +NGAY_CONG_CHUAN$ : int = 22
-        +NVQuanLy(t, ma, ten, lcb, ngayCong, heSo, pcChucVu)
+        -luongCoBan : double
+        -soNgayCong : int
+        -heSoChucVu : double
+        -phuCapChucVu : double
+        +NGAY_CONG_CHUAN$ : const int = 22
+        +NVQuanLy(t : int, ma : const string&, ten : const string&, lcb : double, ngayCong : int, heSo : double, pcChucVu : double)
         +getLuongCoBan() double
         +getSoNgayCong() int
         +getHeSoChucVu() double
         +getPhuCapChucVu() double
-        +capNhatHeSoChucVu(heSoMoi) bool
-        +capNhatPhuCapChucVu(phuCapMoi) bool
         +tinhLuong() double
         +getLoai() string
         +moTaChiTiet() string
-        +capNhatChamCong(giaTri) bool
-        +capNhatMucLuong(mucMoi) bool
+        +capNhatChamCong(giaTri : double) bool
+        +capNhatMucLuong(mucMoi : double) bool
         +getDonViChamCong() string
         +xuatDongDuLieuCSV() string
     }
 
     class NVSale {
-        -double luongCoBan
-        -int soNgayCong
-        -double doanhSo
-        -double tiLeHoaHong
-        +NGAY_CONG_CHUAN$ : int = 22
-        +NVSale(t, ma, ten, lcb, ngayCong, ds, tiLe)
+        -luongCoBan : double
+        -soNgayCong : int
+        -doanhSo : double
+        -tiLeHoaHong : double
+        +NGAY_CONG_CHUAN$ : const int = 22
+        +NVSale(t : int, ma : const string&, ten : const string&, lcb : double, ngayCong : int, ds : double, tiLe : double)
         +getLuongCoBan() double
         +getSoNgayCong() int
         +getDoanhSo() double
         +getTiLeHoaHong() double
-        +capNhatDoanhSo(doanhSoMoi) bool
-        +capNhatTiLeHoaHong(tiLeMoi) bool
         +tinhLuong() double
         +getLoai() string
         +moTaChiTiet() string
-        +capNhatChamCong(giaTri) bool
-        +capNhatMucLuong(mucMoi) bool
+        +capNhatChamCong(giaTri : double) bool
+        +capNhatMucLuong(mucMoi : double) bool
         +getDonViChamCong() string
         +xuatDongDuLieuCSV() string
     }
 
     class ThongKeLoai {
-        +int soLuong
-        +double tongLuong
+        <<struct>>
+        +soLuong : int
+        +tongLuong : double
         +ThongKeLoai()
     }
 
     class QuanLyNhanSu {
-        -vector~NhanVien*~ dsNV
-        -string duongDanCSV
-        -bool dangTaiCSV
-        -toLowerASCII(s)$ string
-        -chuyenSangSoThuc(s, kq)$ bool
+        -dsNV : vector~NhanVien*~
+        -duongDanCSV : string
+        -dangTaiCSV : bool
+        -toLowerASCII(s : const string&)$ string
+        -chuyenSangSoThuc(s : const string&, kq : double&)$ bool
         -xoaTatCaNhanVien() void
         +QuanLyNhanSu()
         +~QuanLyNhanSu()
-        +datDuongDanCSV(duongDan) void
+        +QuanLyNhanSu(other : const QuanLyNhanSu&) deleted
+        +operator_assign(other : const QuanLyNhanSu&) deleted
+        +datDuongDanCSV(duongDan : const string&) void
         +getDuongDanCSV() const string&
-        +taiDuLieuCSV(duongDan, soDongLoi) bool
+        +taiDuLieuCSV(duongDan : const string&, soDongLoi : int&) bool
         +luuDuLieuCSV() bool
-        +tonTaiMaTrongThang(thang, maNV) bool
-        +themNhanVien(nv) bool
-        +xoaNhanVien(thang, maNV) bool
-        +chamCong(thang, maNV, giaTri) bool
-        +dieuChinhMucLuong(thang, maNV, mucMoi) bool
+        +tonTaiMaTrongThang(thang : int, maNV : const string&) bool
+        +themNhanVien(nv : NhanVien*) bool
+        +xoaNhanVien(thang : int, maNV : const string&) bool
+        +chamCong(thang : int, maNV : const string&, giaTri : double) bool
+        +dieuChinhMucLuong(thang : int, maNV : const string&, mucMoi : double) bool
         +tongSoBanGhi() size_t
-        +soLuongNhanVienThang(thang) size_t
-        +layDanhSachTheoThang(thang) vector~const NhanVien*~
-        +timTheoMaTrongThang(thang, maNV) const NhanVien*
-        +timTheoMaMutable(thang, maNV) NhanVien*
-        +locTheoLoai(thang, loai) vector~const NhanVien*~
-        +locTheoKhoangLuong(thang, minLuong, maxLuong) vector~const NhanVien*~
-        +tinhTongQuyLuong(thang) double
-        +timLuongCaoNhat(thang) const NhanVien*
-        +thongKeTheoLoai(thang) map~string, ThongKeLoai~
-        +xuatBangLuongCSV(thang, duongDan) bool
+        +soLuongNhanVienThang(thang : int) size_t
+        +layDanhSachTheoThang(thang : int) vector~const NhanVien*~
+        +timTheoMaTrongThang(thang : int, maNV : const string&) const NhanVien*
+        +timTheoMaMutable(thang : int, maNV : const string&) NhanVien*
+        +locTheoLoai(thang : int, loai : const string&) vector~const NhanVien*~
+        +locTheoKhoangLuong(thang : int, minLuong : double, maxLuong : double) vector~const NhanVien*~
+        +tinhTongQuyLuong(thang : int) double
+        +timLuongCaoNhat(thang : int) const NhanVien*
+        +thongKeTheoLoai(thang : int) map~string, ThongKeLoai~
+        +xuatBangLuongCSV(thang : int, duongDan : const string&) bool
     }
 
     NhanVien <|-- NVFullTime : kế thừa (is-a)
     NhanVien <|-- NVPartTime : kế thừa (is-a)
     NhanVien <|-- NVQuanLy : kế thừa (is-a)
     NhanVien <|-- NVSale : kế thừa (is-a)
-    QuanLyNhanSu *-- "0..*" NhanVien : sở hữu & quản lý (Composition)
+    QuanLyNhanSu "1" *-- "0..*" NhanVien : sở hữu & quản lý (Composition)
     QuanLyNhanSu ..> ThongKeLoai : trả về thống kê
 ```
 

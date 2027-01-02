@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2027-01-03T01:56:00.000Z" agent="Mozilla/5.0" version="24.7.17">
+  <diagram id="uml-quanlynhansu-v1" name="Class Diagram">
+    <mxGraphModel dx="1560" dy="960" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1960" pageHeight="1580" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="&lt;b style=&quot;font-size:17px;color:#1B365D&quot;&gt;SƠ ĐỒ LỚP (UML CLASS DIAGRAM) – HỆ THỐNG QUẢN LÝ NHÂN SỰ &amp;amp; TÍNH LƯƠNG&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#555555&quot;&gt;Chuẩn UML 2.5: Gạch chân = static &amp;nbsp;|&amp;nbsp; In nghiêng = lớp trừu tượng / hàm ảo (virtual, = 0) &amp;nbsp;|&amp;nbsp; Bảng màu phân công: Xanh đậm (Đạt) · Xanh lá (Nghĩa) · Cam (Thiện)&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fillColor=#EEF4FA;strokeColor=#CBD5E1;rounded=1;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1880" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="QuanLyNhanSu" value="&lt;font style=&quot;font-size:10px;color:#DCE7F3&quot;&gt;(Đạt – Manager)&lt;/font&gt;&lt;br&gt;&lt;b&gt;QuanLyNhanSu&lt;/b&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=44;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#1B365D;strokeColor=#1B365D;fontColor=#FFFFFF;fontFamily=Arial;fontSize=12;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="650" y="105" width="660" height="516" as="geometry"/>
+        </mxCell>
+        <mxCell id="QuanLyNhanSu_attrs" value="- dsNV : vector&amp;lt;NhanVien*&amp;gt;&lt;br&gt;- duongDanCSV : string&lt;br&gt;- dangTaiCSV : bool" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontColor=#1E293B;" vertex="1" parent="QuanLyNhanSu">
+          <mxGeometry y="44" width="660" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="QuanLyNhanSu_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#94A3B8;" vertex="1" parent="QuanLyNhanSu">
+          <mxGeometry y="100" width="660" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="QuanLyNhanSu_methods" value="&lt;u&gt;- toLowerASCII(s : const string&amp;amp;) : string&lt;/u&gt;&lt;br&gt;&lt;u&gt;- chuyenSangSoThuc(s : const string&amp;amp;, kq : double&amp;amp;) : bool&lt;/u&gt;&lt;br&gt;- xoaTatCaNhanVien() : void&lt;br&gt;+ QuanLyNhanSu()&lt;br&gt;+ ~QuanLyNhanSu()&lt;br&gt;+ QuanLyNhanSu(other : const QuanLyNhanSu&amp;amp;) = delete&lt;br&gt;+ operator=(other : const QuanLyNhanSu&amp;amp;) : QuanLyNhanSu&amp;amp; = delete&lt;br&gt;+ datDuongDanCSV(duongDan : const string&amp;amp;) : void&lt;br&gt;+ getDuongDanCSV() : const string&amp;amp;&lt;br&gt;+ taiDuLieuCSV(duongDan : const string&amp;amp;, soDongLoi : int&amp;amp;) : bool&lt;br&gt;+ luuDuLieuCSV() : bool&lt;br&gt;+ tonTaiMaTrongThang(thang : int, maNV : const string&amp;amp;) : bool&lt;br&gt;+ themNhanVien(nv : NhanVien*) : bool&lt;br&gt;+ xoaNhanVien(thang : int, maNV : const string&amp;amp;) : bool&lt;br&gt;+ chamCong(thang : int, maNV : const string&amp;amp;, giaTri : double) : bool&lt;br&gt;+ dieuChinhMucLuong(thang : int, maNV : const string&amp;amp;, mucMoi : double) : bool&lt;br&gt;+ tongSoBanGhi() : size_t&lt;br&gt;+ soLuongNhanVienThang(thang : int) : size_t&lt;br&gt;+ layDanhSachTheoThang(thang : int) : vector&amp;lt;const NhanVien*&amp;gt;&lt;br&gt;+ timTheoMaTrongThang(thang : int, maNV : const string&amp;amp;) : const NhanVien*&lt;br&gt;+ timTheoMaMutable(thang : int, maNV : const string&amp;amp;) : NhanVien*&lt;br&gt;+ locTheoLoai(thang : int, loai : const string&amp;amp;) : vector&amp;lt;const NhanVien*&amp;gt;&lt;br&gt;+ locTheoKhoangLuong(thang : int, minLuong : double, maxLuong : double) : vector&amp;lt;const NhanVien*&amp;gt;&lt;br&gt;+ tinhTongQuyLuong(thang : int) : double&lt;br&gt;+ timLuongCaoNhat(thang : int) : const NhanVien*&lt;br&gt;+ thongKeTheoLoai(thang : int) : map&amp;lt;string, ThongKeLoai&amp;gt;&lt;br&gt;+ xuatBangLuongCSV(thang : int, duongDan : const string&amp;amp;) : bool" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontColor=#1E293B;" vertex="1" parent="QuanLyNhanSu">
+          <mxGeometry y="108" width="660" height="408" as="geometry"/>
+        </mxCell>
+        <mxCell id="ThongKeLoai" value="&lt;font style=&quot;font-size:10px;color:#FFEDD5&quot;&gt;&amp;lt;&amp;lt;struct&amp;gt;&amp;gt; (Thiện)&lt;/font&gt;&lt;br&gt;&lt;b&gt;ThongKeLoai&lt;/b&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=44;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#C2410C;strokeColor=#9A3412;fontColor=#FFFFFF;fontFamily=Arial;fontSize=12;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1480" y="220" width="260" height="122" as="geometry"/>
+        </mxCell>
+        <mxCell id="ThongKeLoai_attrs" value="+ soLuong : int&lt;br&gt;+ tongLuong : double" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontColor=#1E293B;" vertex="1" parent="ThongKeLoai">
+          <mxGeometry y="44" width="260" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="ThongKeLoai_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#94A3B8;" vertex="1" parent="ThongKeLoai">
+          <mxGeometry y="86" width="260" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="ThongKeLoai_methods" value="+ ThongKeLoai()" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontColor=#1E293B;" vertex="1" parent="ThongKeLoai">
+          <mxGeometry y="94" width="260" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="NhanVien" value="&lt;font style=&quot;font-size:10px;color:#DCE7F3&quot;&gt;&amp;lt;&amp;lt;abstract&amp;gt;&amp;gt; (Đạt)&lt;/font&gt;&lt;br&gt;&lt;b&gt;&lt;i&gt;NhanVien&lt;/i&gt;&lt;/b&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=44;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#1B365D;strokeColor=#1B365D;fontColor=#FFFFFF;fontFamily=Arial;fontSize=12;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="680" y="700" width="600" height="402" as="geometry"/>
+        </mxCell>
+        <mxCell id="NhanVien_attrs" value="- thang : int&lt;br&gt;- maNV : string&lt;br&gt;- hoTen : string&lt;br&gt;&lt;u&gt;+ SO_THANG : const int = 12&lt;/u&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontColor=#1E293B;" vertex="1" parent="NhanVien">
+          <mxGeometry y="44" width="600" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="NhanVien_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#94A3B8;" vertex="1" parent="NhanVien">
+          <mxGeometry y="114" width="600" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="NhanVien_methods" value="&lt;u&gt;+ trim(s : const string&amp;amp;) : string&lt;/u&gt;&lt;br&gt;&lt;u&gt;+ lamSachChuoiCSV(s : const string&amp;amp;) : string&lt;/u&gt;&lt;br&gt;&lt;u&gt;+ laThangHopLe(t : int) : bool&lt;/u&gt;&lt;br&gt;&lt;u&gt;+ soNgayToiDaCuaThang(t : int) : int&lt;/u&gt;&lt;br&gt;&lt;u&gt;+ laSoNguyenHopLe(giaTri : double, minVal : int, maxVal : int, kqNguyen : int&amp;amp;) : bool&lt;/u&gt;&lt;br&gt;+ NhanVien(t : int, ma : const string&amp;amp;, ten : const string&amp;amp;)&lt;br&gt;&lt;i&gt;+ ~NhanVien()&lt;/i&gt;&lt;br&gt;+ getThang() : int&lt;br&gt;+ getMaNV() : const string&amp;amp;&lt;br&gt;+ getHoTen() : const string&amp;amp;&lt;br&gt;+ capNhatHoTen(tenMoi : const string&amp;amp;) : bool&lt;br&gt;&lt;i&gt;+ tinhLuong() : double = 0&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ getLoai() : string = 0&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ moTaChiTiet() : string = 0&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ capNhatChamCong(giaTri : double) : bool = 0&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ capNhatMucLuong(mucMoi : double) : bool = 0&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ getDonViChamCong() : string = 0&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ xuatDongDuLieuCSV() : string = 0&lt;/i&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontColor=#1E293B;" vertex="1" parent="NhanVien">
+          <mxGeometry y="122" width="600" height="280" as="geometry"/>
+        </mxCell>
+        <mxCell id="NVFullTime" value="&lt;font style=&quot;font-size:10px;color:#DCFCE7&quot;&gt;(Nghĩa)&lt;/font&gt;&lt;br&gt;&lt;b&gt;NVFullTime&lt;/b&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=44;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#15803D;strokeColor=#166534;fontColor=#FFFFFF;fontFamily=Arial;fontSize=12;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1185" width="450" height="352" as="geometry"/>
+        </mxCell>
+        <mxCell id="NVFullTime_attrs" value="- luongCoBan : double&lt;br&gt;- soNgayCong : int&lt;br&gt;- phuCap : double&lt;br&gt;- thuong : double&lt;br&gt;&lt;u&gt;+ NGAY_CONG_CHUAN : const int = 22&lt;/u&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontColor=#1E293B;" vertex="1" parent="NVFullTime">
+          <mxGeometry y="44" width="450" height="84" as="geometry"/>
+        </mxCell>
+        <mxCell id="NVFullTime_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#94A3B8;" vertex="1" parent="NVFullTime">
+          <mxGeometry y="128" width="450" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="NVFullTime_methods" value="+ NVFullTime(t : int, ma : const string&amp;amp;, ten : const string&amp;amp;, lcb : double, ngayCong : int, pc : double, mucThuong : double)&lt;br&gt;+ getLuongCoBan() : double&lt;br&gt;+ getSoNgayCong() : int&lt;br&gt;+ getPhuCap() : double&lt;br&gt;+ getThuong() : double&lt;br&gt;+ tinhLuong() : double&lt;br&gt;+ getLoai() : string&lt;br&gt;+ moTaChiTiet() : string&lt;br&gt;+ capNhatChamCong(giaTri : double) : bool&lt;br&gt;+ capNhatMucLuong(mucMoi : double) : bool&lt;br&gt;+ getDonViChamCong() : string&lt;br&gt;+ xuatDongDuLieuCSV() : string" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontColor=#1E293B;" vertex="1" parent="NVFullTime">
+          <mxGeometry y="136" width="450" height="216" as="geometry"/>
+        </mxCell>
+        <mxCell id="NVQuanLy" value="&lt;font style=&quot;font-size:10px;color:#DCFCE7&quot;&gt;(Nghĩa)&lt;/font&gt;&lt;br&gt;&lt;b&gt;NVQuanLy&lt;/b&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=44;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#15803D;strokeColor=#166534;fontColor=#FFFFFF;fontFamily=Arial;fontSize=12;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="516" y="1185" width="450" height="352" as="geometry"/>
+        </mxCell>
+        <mxCell id="NVQuanLy_attrs" value="- luongCoBan : double&lt;br&gt;- soNgayCong : int&lt;br&gt;- heSoChucVu : double&lt;br&gt;- phuCapChucVu : double&lt;br&gt;&lt;u&gt;+ NGAY_CONG_CHUAN : const int = 22&lt;/u&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontColor=#1E293B;" vertex="1" parent="NVQuanLy">
+          <mxGeometry y="44" width="450" height="84" as="geometry"/>
+        </mxCell>
+        <mxCell id="NVQuanLy_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#94A3B8;" vertex="1" parent="NVQuanLy">
+          <mxGeometry y="128" width="450" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="NVQuanLy_methods" value="+ NVQuanLy(t : int, ma : const string&amp;amp;, ten : const string&amp;amp;, lcb : double, ngayCong : int, heSo : double, pcChucVu : double)&lt;br&gt;+ getLuongCoBan() : double&lt;br&gt;+ getSoNgayCong() : int&lt;br&gt;+ getHeSoChucVu() : double&lt;br&gt;+ getPhuCapChucVu() : double&lt;br&gt;+ tinhLuong() : double&lt;br&gt;+ getLoai() : string&lt;br&gt;+ moTaChiTiet() : string&lt;br&gt;+ capNhatChamCong(giaTri : double) : bool&lt;br&gt;+ capNhatMucLuong(mucMoi : double) : bool&lt;br&gt;+ getDonViChamCong() : string&lt;br&gt;+ xuatDongDuLieuCSV() : string" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontColor=#1E293B;" vertex="1" parent="NVQuanLy">
+          <mxGeometry y="136" width="450" height="216" as="geometry"/>
+        </mxCell>
+        <mxCell id="NVPartTime" value="&lt;font style=&quot;font-size:10px;color:#FFEDD5&quot;&gt;(Thiện)&lt;/font&gt;&lt;br&gt;&lt;b&gt;NVPartTime&lt;/b&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=44;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#C2410C;strokeColor=#9A3412;fontColor=#FFFFFF;fontFamily=Arial;fontSize=12;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="992" y="1185" width="450" height="280" as="geometry"/>
+        </mxCell>
+        <mxCell id="NVPartTime_attrs" value="- soGioLam : double&lt;br&gt;- luongTheoGio : double" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontColor=#1E293B;" vertex="1" parent="NVPartTime">
+          <mxGeometry y="44" width="450" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="NVPartTime_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#94A3B8;" vertex="1" parent="NVPartTime">
+          <mxGeometry y="86" width="450" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="NVPartTime_methods" value="+ NVPartTime(t : int, ma : const string&amp;amp;, ten : const string&amp;amp;, gioLam : double, donGiaGio : double)&lt;br&gt;+ getSoGioLam() : double&lt;br&gt;+ getLuongTheoGio() : double&lt;br&gt;+ tinhLuong() : double&lt;br&gt;+ getLoai() : string&lt;br&gt;+ moTaChiTiet() : string&lt;br&gt;+ capNhatChamCong(giaTri : double) : bool&lt;br&gt;+ capNhatMucLuong(mucMoi : double) : bool&lt;br&gt;+ getDonViChamCong() : string&lt;br&gt;+ xuatDongDuLieuCSV() : string" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontColor=#1E293B;" vertex="1" parent="NVPartTime">
+          <mxGeometry y="94" width="450" height="186" as="geometry"/>
+        </mxCell>
+        <mxCell id="NVSale" value="&lt;font style=&quot;font-size:10px;color:#FFEDD5&quot;&gt;(Thiện)&lt;/font&gt;&lt;br&gt;&lt;b&gt;NVSale&lt;/b&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=44;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#C2410C;strokeColor=#9A3412;fontColor=#FFFFFF;fontFamily=Arial;fontSize=12;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1468" y="1185" width="450" height="352" as="geometry"/>
+        </mxCell>
+        <mxCell id="NVSale_attrs" value="- luongCoBan : double&lt;br&gt;- soNgayCong : int&lt;br&gt;- doanhSo : double&lt;br&gt;- tiLeHoaHong : double&lt;br&gt;&lt;u&gt;+ NGAY_CONG_CHUAN : const int = 22&lt;/u&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontColor=#1E293B;" vertex="1" parent="NVSale">
+          <mxGeometry y="44" width="450" height="84" as="geometry"/>
+        </mxCell>
+        <mxCell id="NVSale_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#94A3B8;" vertex="1" parent="NVSale">
+          <mxGeometry y="128" width="450" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="NVSale_methods" value="+ NVSale(t : int, ma : const string&amp;amp;, ten : const string&amp;amp;, lcb : double, ngayCong : int, ds : double, tiLe : double)&lt;br&gt;+ getLuongCoBan() : double&lt;br&gt;+ getSoNgayCong() : int&lt;br&gt;+ getDoanhSo() : double&lt;br&gt;+ getTiLeHoaHong() : double&lt;br&gt;+ tinhLuong() : double&lt;br&gt;+ getLoai() : string&lt;br&gt;+ moTaChiTiet() : string&lt;br&gt;+ capNhatChamCong(giaTri : double) : bool&lt;br&gt;+ capNhatMucLuong(mucMoi : double) : bool&lt;br&gt;+ getDonViChamCong() : string&lt;br&gt;+ xuatDongDuLieuCSV() : string" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontColor=#1E293B;" vertex="1" parent="NVSale">
+          <mxGeometry y="136" width="450" height="216" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel_comp" value="sở hữu &amp;amp; quản lý (Composition)" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;strokeColor=#1B365D;strokeWidth=1.8;startArrow=diamondThin;startFill=1;startSize=14;endArrow=open;endFill=0;endSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Arial;fontSize=11;fontColor=#1B365D;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="QuanLyNhanSu" target="NhanVien">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel_comp_src_mult" value="1" style="edgeLabel;html=1;align=left;verticalAlign=top;resizable=0;points=[];fontFamily=Arial;fontSize=11;fontStyle=1;fontColor=#1B365D;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_comp">
+          <mxGeometry x="-0.72" relative="1" as="geometry">
+            <mxPoint x="10" y="2" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_comp_tgt_mult" value="0..*  -dsNV" style="edgeLabel;html=1;align=left;verticalAlign=bottom;resizable=0;points=[];fontFamily=Arial;fontSize=11;fontStyle=1;fontColor=#1B365D;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_comp">
+          <mxGeometry x="0.72" relative="1" as="geometry">
+            <mxPoint x="10" y="-2" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_dep" value="trả về thống kê" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;dashed=1;dashPattern=6 4;strokeColor=#C2410C;strokeWidth=1.5;endArrow=open;endFill=0;endSize=10;exitX=1;exitY=0.34;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Arial;fontSize=11;fontColor=#9A3412;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="QuanLyNhanSu" target="ThongKeLoai">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel_inh_NVFullTime" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;strokeWidth=1.6;endArrow=block;endFill=0;endSize=12;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.2;entryY=1;entryDx=0;entryDy=0;strokeColor=#15803D;" edge="1" parent="1" source="NVFullTime" target="NhanVien">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel_inh_NVQuanLy" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;strokeWidth=1.6;endArrow=block;endFill=0;endSize=12;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.4;entryY=1;entryDx=0;entryDy=0;strokeColor=#15803D;" edge="1" parent="1" source="NVQuanLy" target="NhanVien">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel_inh_NVPartTime" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;strokeWidth=1.6;endArrow=block;endFill=0;endSize=12;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.6;entryY=1;entryDx=0;entryDy=0;strokeColor=#C2410C;" edge="1" parent="1" source="NVPartTime" target="NhanVien">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel_inh_NVSale" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;strokeWidth=1.6;endArrow=block;endFill=0;endSize=12;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.8;entryY=1;entryDx=0;entryDy=0;strokeColor=#C2410C;" edge="1" parent="1" source="NVSale" target="NhanVien">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

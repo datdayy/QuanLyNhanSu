@@ -22,24 +22,24 @@ static bool xapXiBang(double a, double b) {
     return hieu < 0.001;
 }
 
-static void kiemTra(bool dieuKien, const std::string& maTC, const std::string& moTa) {
+static void kiemTra(bool dieuKien, const string& maTC, const string& moTa) {
     if (dieuKien) {
         testsPassed++;
-        std::cout << "[PASS] " << maTC << ": " << moTa << '\n';
+        cout << "[PASS] " << maTC << ": " << moTa << '\n';
     } else {
         testsFailed++;
-        std::cerr << "[FAIL] " << maTC << ": " << moTa << '\n';
+        cerr << "[FAIL] " << maTC << ": " << moTa << '\n';
     }
 }
 
-static std::string timFileDuLieuCSV() {
+static string timFileDuLieuCSV() {
     const char* ungVien[] = {
         "data/nhansu_2026.csv",
         "../data/nhansu_2026.csv",
         "QuanLyNhanSu(1)/data/nhansu_2026.csv"
     };
-    for (std::size_t i = 0; i < 3; i++) {
-        std::ifstream f(ungVien[i]);
+    for (size_t i = 0; i < 3; i++) {
+        ifstream f(ungVien[i]);
         if (f.is_open()) {
             return ungVien[i];
         }
@@ -48,7 +48,7 @@ static std::string timFileDuLieuCSV() {
 }
 
 int main() {
-    const std::string csvPath = timFileDuLieuCSV();
+    const string csvPath = timFileDuLieuCSV();
     // TC01: Tinh tong quy luong da hinh thang 1 cho du 4 loai nhan vien (YC3)
     {
         QuanLyNhanSu ql;
@@ -80,7 +80,7 @@ int main() {
         try {
             NVFullTime bad(1, "FT02", "Loi", -5000000, 22, 0, 0);
             (void)bad;
-        } catch (const std::invalid_argument&) {
+        } catch (const invalid_argument&) {
             batLuongAm = true;
         }
 
@@ -88,7 +88,7 @@ int main() {
         try {
             NVPartTime badM0(0, "PT02", "Loi T0", 10.0, 50000);
             (void)badM0;
-        } catch (const std::invalid_argument&) {
+        } catch (const invalid_argument&) {
             batThang0 = true;
         }
 
@@ -96,7 +96,7 @@ int main() {
         try {
             NVQuanLy badM13(13, "QL02", "Loi T13", 15000000, 20, 1.2, 0);
             (void)badM13;
-        } catch (const std::invalid_argument&) {
+        } catch (const invalid_argument&) {
             batThang13 = true;
         }
 
@@ -110,7 +110,7 @@ int main() {
         try {
             NVQuanLy badFeb(2, "QL02", "Loi T2", 15000000, 30, 1.2, 0);
             (void)badFeb;
-        } catch (const std::invalid_argument&) {
+        } catch (const invalid_argument&) {
             batT2 = true;
         }
 
@@ -118,7 +118,7 @@ int main() {
         try {
             NVFullTime badApr(4, "FT02", "Loi T4", 12000000, 31, 0, 0);
             (void)badApr;
-        } catch (const std::invalid_argument&) {
+        } catch (const invalid_argument&) {
             batT4 = true;
         }
 
@@ -126,7 +126,7 @@ int main() {
         try {
             NVPartTime badHour(1, "PT02", "Loi Gio", -5.0, 50000);
             (void)badHour;
-        } catch (const std::invalid_argument&) {
+        } catch (const invalid_argument&) {
             batGioAm = true;
         }
 
@@ -134,7 +134,7 @@ int main() {
         try {
             NVSale badRate(1, "SL02", "Loi HH", 8000000, 22, 1000000, 1.5);
             (void)badRate;
-        } catch (const std::invalid_argument&) {
+        } catch (const invalid_argument&) {
             batHoaHong = true;
         }
 
@@ -182,12 +182,12 @@ int main() {
         bool okLoad = ql.taiDuLieuCSV(csvPath, soLoi);
 
         bool du12Thang = true;
-        std::size_t minNV = ql.soLuongNhanVienThang(1);
-        std::size_t maxNV = ql.soLuongNhanVienThang(1);
+        size_t minNV = ql.soLuongNhanVienThang(1);
+        size_t maxNV = ql.soLuongNhanVienThang(1);
         double minQuy = ql.tinhTongQuyLuong(1);
         double maxQuy = ql.tinhTongQuyLuong(1);
         for (int t = 1; t <= 12; t++) {
-            std::size_t sl = ql.soLuongNhanVienThang(t);
+            size_t sl = ql.soLuongNhanVienThang(t);
             double quy = ql.tinhTongQuyLuong(t);
             if (sl == 0) {
                 du12Thang = false;
@@ -213,9 +213,9 @@ int main() {
 
     // TC08: Tu dong GHI DE (overwrite) vao CSV khi Them / Cham cong / Dieu chinh luong / Xoa
     {
-        const std::string tempCSV = "test_autosave.csv";
+        const string tempCSV = "test_autosave.csv";
         {
-            std::ofstream seed(tempCSV.c_str());
+            ofstream seed(tempCSV.c_str());
             seed << "Thang,LoaiNV,MaNV,HoTen,ThamSo1,ThamSo2,ThamSo3,ChamCong\n"
                  << "5,Full-time,FT01,Nguyen Van An,11000000,1500000,1000000,20\n";
         }
@@ -230,7 +230,7 @@ int main() {
         QuanLyNhanSu ql2;
         int soLoi2 = 0;
         bool okReload = ql2.taiDuLieuCSV(tempCSV, soLoi2);
-        std::size_t soLuongTruocXoa = ql2.soLuongNhanVienThang(5);
+        size_t soLuongTruocXoa = ql2.soLuongNhanVienThang(5);
         const NhanVien* ft = ql2.timTheoMaTrongThang(5, "FT01");
         const NhanVien* pt = ql2.timTheoMaTrongThang(5, "PT09");
         double luongFT = (ft != nullptr) ? ft->tinhLuong() : -1.0;
@@ -241,7 +241,7 @@ int main() {
         int soLoi3 = 0;
         ql3.taiDuLieuCSV(tempCSV, soLoi3);
 
-        std::remove(tempCSV.c_str());
+        remove(tempCSV.c_str());
 
         kiemTra(okReload && soLoi2 == 0 && soLuongTruocXoa == 2 &&
                     xapXiBang(luongFT, 14500000.0) &&
@@ -252,9 +252,9 @@ int main() {
 
     // TC09: Chong crash khi file CSV bi sua sai ben ngoai (bo qua dong loi, 0 leak)
     {
-        const std::string badCSV = "test_corrupt.csv";
+        const string badCSV = "test_corrupt.csv";
         {
-            std::ofstream f(badCSV.c_str());
+            ofstream f(badCSV.c_str());
             f << "Thang,LoaiNV,MaNV,HoTen,ThamSo1,ThamSo2,ThamSo3,ChamCong\n"
               << "2,Full-time,FT01,Hop Le,11000000,0,0,20\n"
               << "2,Full-time,FT01,Trung Ma Cung Thang,11000000,0,0,20\n"
@@ -265,7 +265,7 @@ int main() {
         QuanLyNhanSu ql;
         int soLoi = 0;
         bool ok = ql.taiDuLieuCSV(badCSV, soLoi);
-        std::remove(badCSV.c_str());
+        remove(badCSV.c_str());
 
         kiemTra(ok && ql.tongSoBanGhi() == 1 && soLoi == 3,
                 "TC09", "Bo qua an toan 3 dong CSV loi (trung ma, T2=30, thieu cot) khong crash/leak");
@@ -276,18 +276,18 @@ int main() {
         QuanLyNhanSu ql;
         int soLoi = 0;
         ql.taiDuLieuCSV(csvPath, soLoi);
-        std::vector<const NhanVien*> dsT12 = ql.layDanhSachTheoThang(12);
+        vector<const NhanVien*> dsT12 = ql.layDanhSachTheoThang(12);
         bool okLoc = !dsT12.empty();
 
         if (okLoc) {
-            std::string loaiMau = dsT12[0]->getLoai();
+            string loaiMau = dsT12[0]->getLoai();
             double luongMau = dsT12[0]->tinhLuong();
 
-            std::vector<const NhanVien*> dsTheoLoai = ql.locTheoLoai(12, loaiMau);
+            vector<const NhanVien*> dsTheoLoai = ql.locTheoLoai(12, loaiMau);
             if (dsTheoLoai.empty()) {
                 okLoc = false;
             }
-            for (std::size_t i = 0; i < dsTheoLoai.size(); i++) {
+            for (size_t i = 0; i < dsTheoLoai.size(); i++) {
                 if (dsTheoLoai[i]->getLoai() != loaiMau) {
                     okLoc = false;
                 }
@@ -295,11 +295,11 @@ int main() {
 
             double minL = luongMau - 1.0;
             double maxL = luongMau + 1.0;
-            std::vector<const NhanVien*> dsTheoLuong = ql.locTheoKhoangLuong(12, minL, maxL);
+            vector<const NhanVien*> dsTheoLuong = ql.locTheoKhoangLuong(12, minL, maxL);
             if (dsTheoLuong.empty()) {
                 okLoc = false;
             }
-            for (std::size_t i = 0; i < dsTheoLuong.size(); i++) {
+            for (size_t i = 0; i < dsTheoLuong.size(); i++) {
                 double luong = dsTheoLuong[i]->tinhLuong();
                 if (!(luong >= minL && luong <= maxL)) {
                     okLoc = false;
@@ -325,9 +325,9 @@ int main() {
         bool okTop = true;
         for (int idx = 0; idx < 3; idx++) {
             int t = cacThang[idx];
-            std::vector<const NhanVien*> ds = ql.layDanhSachTheoThang(t);
+            vector<const NhanVien*> ds = ql.layDanhSachTheoThang(t);
             double maxLuong = 0.0;
-            for (std::size_t i = 0; i < ds.size(); i++) {
+            for (size_t i = 0; i < ds.size(); i++) {
                 double l = ds[i]->tinhLuong();
                 if (l > maxLuong) {
                     maxLuong = l;
@@ -345,14 +345,14 @@ int main() {
             }
         }
 
-        std::map<std::string, ThongKeLoai> tk12 = ql.thongKeTheoLoai(12);
+        map<string, ThongKeLoai> tk12 = ql.thongKeTheoLoai(12);
         int tongSL = 0;
         double tongTien = 0.0;
-        for (std::map<std::string, ThongKeLoai>::const_iterator it = tk12.begin(); it != tk12.end(); ++it) {
+        for (map<string, ThongKeLoai>::const_iterator it = tk12.begin(); it != tk12.end(); ++it) {
             tongSL += it->second.soLuong;
             tongTien += it->second.tongLuong;
         }
-        bool okThongKe = (static_cast<std::size_t>(tongSL) == ql.soLuongNhanVienThang(12)) &&
+        bool okThongKe = (static_cast<size_t>(tongSL) == ql.soLuongNhanVienThang(12)) &&
                          xapXiBang(tongTien, ql.tinhTongQuyLuong(12));
 
         kiemTra(okTop && okThongKe,
@@ -364,20 +364,20 @@ int main() {
         QuanLyNhanSu ql;
         int soLoi = 0;
         ql.taiDuLieuCSV(csvPath, soLoi);
-        const std::string outCSV = "test_bao_cao.csv";
+        const string outCSV = "test_bao_cao.csv";
 
         // Xuat thang 2 truoc, sau do xuat thang 12 GHI DE len cung 1 file outCSV
         bool ok2 = ql.xuatBangLuongCSV(2, outCSV);
         bool ok12 = ql.xuatBangLuongCSV(12, outCSV);
-        std::vector<const NhanVien*> dsT12 = ql.layDanhSachTheoThang(12);
+        vector<const NhanVien*> dsT12 = ql.layDanhSachTheoThang(12);
         int soDongMongDoi = static_cast<int>(dsT12.size()) + 1; // 1 tieu de + so NV T12
 
-        std::ifstream in(outCSV.c_str());
+        ifstream in(outCSV.c_str());
         int soDong = 0;
-        std::string dongDau;
-        std::string dongHai;
-        std::string dong;
-        while (std::getline(in, dong)) {
+        string dongDau;
+        string dongHai;
+        string dong;
+        while (getline(in, dong)) {
             if (soDong == 0) {
                 dongDau = dong;
             } else if (soDong == 1) {
@@ -386,7 +386,7 @@ int main() {
             soDong++;
         }
         in.close();
-        std::remove(outCSV.c_str());
+        remove(outCSV.c_str());
 
         bool okTrim = !dsT12.empty() &&
                       ql.timTheoMaTrongThang(12, "  " + dsT12[0]->getMaNV() + " ") != nullptr;
@@ -397,6 +397,6 @@ int main() {
                 "TC12", "Ghi de file bao cao CSV Thang 12 (dong = 1 tieu de + so NV T12) va trim khoang trang");
     }
 
-    std::cout << "\nKet qua kiem thu: " << testsPassed << " PASS, " << testsFailed << " FAIL\n";
+    cout << "\nKet qua kiem thu: " << testsPassed << " PASS, " << testsFailed << " FAIL\n";
     return testsFailed == 0 ? 0 : 1;
 }
